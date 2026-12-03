@@ -18,7 +18,7 @@ with every fact carrying its source URL and retrieval date.
 - `brands-company-mapping.json` — versioned referential (`version: 3`). The
   `brands` array maps canonical brand names (and their synonyms / official
   domains) to a `company-id`.
-- `company/<id>.json` — one file per company, holding the enriched v3 record.
+- `brands/<id>.json` — one file per company, holding the enriched v3 record.
 - `schema/*.json` — JSON Schema (draft 2020-12) for both files. CI validates
   every file against them (`scripts/validate.py`).
 - `scripts/migrate_v2_to_v3.py` — one-shot v2 → v3 migration (already applied).
@@ -59,8 +59,8 @@ Key rules enforced by the schema:
 - **Coordinates are mandatory** on each manufacturing site — the runtime never
   geocodes; the agent resolves coordinates at enrichment time.
 - **Everything is sourced**: manufacturing sites, scores and x-metas all require a
-  source URL. The `Sustainalytics` score is *not* curated here — it is scraped
-  live by the crawler into Elasticsearch and merged at read time.
+  source URL. No Sustainalytics score is curated here, and nudger no longer
+  collects it: the Sustainalytics scraper was removed.
 
 ## Brand sanitization
 
@@ -76,5 +76,5 @@ public String sanitizeBrand(String name) {
 ## Contributing
 
 Most enrichment is performed by the `brands-maintenance` agent. Manual PRs are
-welcome: edit the relevant `company/<id>.json`, keep every new fact sourced, and
+welcome: edit the relevant `brands/<id>.json`, keep every new fact sourced, and
 make sure `python3 scripts/validate.py` passes before opening the PR.
