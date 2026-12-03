@@ -37,7 +37,7 @@ def main() -> int:
 
     total = validate(REPO / "brands-company-mapping.json", root_validator)
     companies = 0
-    for path in sorted((REPO / "company").glob("*.json")):
+    for path in sorted((REPO / "brands").glob("*.json")):
         total += validate(path, company_validator)
         companies += 1
 

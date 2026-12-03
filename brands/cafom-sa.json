@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 3,
+  "id": "cafom-sa",
+  "name": "Cafom SA",
+  "aliases": [
+    "Cafom"
+  ],
+  "parentCompanyId": null,
+  "identifiers": {
+    "wikidata": "Q2930914",
+    "lei": "969500LEX1OL93DGRH34"
+  },
+  "hq": {
+    "country": "FR",
+    "city": "Paris",
+    "lat": null,
+    "lon": null,
+    "sources": [
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/969500LEX1OL93DGRH34",
+        "label": "GLEIF",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.wikidata.org/wiki/Q2930914",
+        "label": "Wikidata",
+        "retrievedAt": "2026-12-03"
+      }
+    ]
+  },
+  "manufacturing": [],
+  "scores": {},
+  "xmetas": [],
+  "provenance": {
+    "maintainedBy": "brands-maintenance",
+    "batch": "002",
+    "updatedAt": "2026-12-03"
+  }
+}

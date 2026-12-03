@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-06-12",
+  "updatedAt": "2026-12-03",
   "brands": [
     {
       "canonicalName": "SAMSUNG",
@@ -129,7 +129,7 @@
     {
       "canonicalName": "BOSCH",
       "normalizedName": "BOSCH",
-      "company-id": "bosch-ltd",
+      "company-id": "bsh-hausgerate-gmbh",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -285,7 +285,7 @@
     {
       "canonicalName": "SIEMENS",
       "normalizedName": "SIEMENS",
-      "company-id": "siemens-energy-ag",
+      "company-id": "bsh-hausgerate-gmbh",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -296,7 +296,7 @@
     {
       "canonicalName": "INDESIT",
       "normalizedName": "INDESIT",
-      "company-id": "whirlpool-corp",
+      "company-id": "arcelik-as",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -346,7 +346,7 @@
     {
       "canonicalName": "THOMSON",
       "normalizedName": "THOMSON",
-      "company-id": "thomson-reuters-corp",
+      "company-id": "talisman-brands-inc",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -426,7 +426,7 @@
     {
       "canonicalName": "CONTINENTAL EDISON",
       "normalizedName": "CONTINENTAL EDISON",
-      "company-id": "casino-guichard-perrachon-sa",
+      "company-id": "cdiscount-sa",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -487,7 +487,7 @@
     {
       "canonicalName": "SCHNEIDER",
       "normalizedName": "SCHNEIDER",
-      "company-id": "schneider-electric-se",
+      "company-id": "schneider-consumer-ip-sas",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -711,7 +711,7 @@
     {
       "canonicalName": "BRANDT",
       "normalizedName": "BRANDT",
-      "company-id": null,
+      "company-id": "cafom-sa",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -734,7 +734,7 @@
     {
       "canonicalName": "MIELE",
       "normalizedName": "MIELE",
-      "company-id": null,
+      "company-id": "miele-cie-kg",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -794,7 +794,7 @@
     {
       "canonicalName": "FRIGELUX",
       "normalizedName": "FRIGELUX",
-      "company-id": null,
+      "company-id": "frio-entreprise-sas",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -987,7 +987,7 @@
     {
       "canonicalName": "PROLINE",
       "normalizedName": "PROLINE",
-      "company-id": null,
+      "company-id": "fnac-darty-sa",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -1140,7 +1140,7 @@
     {
       "canonicalName": "NEFF",
       "normalizedName": "NEFF",
-      "company-id": "robert-bosch-gmbh",
+      "company-id": "bsh-hausgerate-gmbh",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -1739,9 +1739,11 @@
     {
       "canonicalName": "HOTPOINT ARISTON",
       "normalizedName": "HOTPOINT ARISTON",
-      "company-id": null,
+      "company-id": "arcelik-as",
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "HOTPOINT/ARISTON"
+      ],
       "sources": [],
       "official-domains": [
         "digitalassets-cdn.thron.com",
@@ -2095,7 +2097,7 @@
     {
       "canonicalName": "BLACKVIEW",
       "normalizedName": "BLACKVIEW",
-      "company-id": null,
+      "company-id": "hong-kong-lelegao-technology-co-ltd",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -2131,7 +2133,7 @@
     {
       "canonicalName": "OUKITEL",
       "normalizedName": "OUKITEL",
-      "company-id": null,
+      "company-id": "shenzhen-yunji-intelligent-technology-co-ltd",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -2506,6 +2508,15 @@
       "official-domains": [
         "amorus.com"
       ]
+    },
+    {
+      "canonicalName": "FALCON",
+      "normalizedName": "FALCON",
+      "company-id": "aga-rangemaster-group-ltd",
+      "status": "reviewed",
+      "synonyms": [],
+      "sources": [],
+      "official-domains": []
     }
   ],
   "suggestions": [

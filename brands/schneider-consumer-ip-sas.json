@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 3,
+  "id": "schneider-consumer-ip-sas",
+  "name": "Schneider Consumer IP SAS",
+  "aliases": [],
+  "parentCompanyId": null,
+  "identifiers": {},
+  "hq": {
+    "country": "FR",
+    "city": "Paris",
+    "lat": null,
+    "lon": null,
+    "sources": [
+      {
+        "url": "https://www.schneiderconsumer.com/mentions-legales",
+        "label": "Schneider Consumer legal notice",
+        "retrievedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.schneiderconsumer.com/en/information-about-the-license/",
+        "label": "Schneider Consumer licence information",
+        "retrievedAt": "2026-12-03"
+      }
+    ]
+  },
+  "manufacturing": [],
+  "scores": {},
+  "xmetas": [],
+  "provenance": {
+    "maintainedBy": "brands-maintenance",
+    "batch": "002",
+    "updatedAt": "2026-12-03"
+  }
+}

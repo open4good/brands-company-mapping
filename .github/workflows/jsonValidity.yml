@@ -16,7 +16,7 @@ jobs:
       - name: Well-formed JSON (fast check)
         run: |
           jq empty brands-company-mapping.json
-          for f in company/*.json; do jq empty "$f"; done
+          for f in brands/*.json; do jq empty "$f"; done
 
       - name: Set up Python
         uses: actions/setup-python@v5
