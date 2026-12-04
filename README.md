@@ -18,9 +18,25 @@ with every fact carrying its source URL and retrieval date.
 - `brands-company-mapping.json` — versioned referential (`version: 3`). The
   `brands` array maps canonical brand names (and their synonyms / official
   domains) to a `company-id`.
+  An optional `manufacturers` array gives the real manufacturer for some
+  open4goods verticals, when it is not the brand owner (Philips TVs are made by
+  TP Vision). It overrides `company-id` for the listed verticals only:
+
+  ```json
+  "manufacturers": [
+    { "categories": ["tv"], "company-id": "tp-vision-europe-bv",
+      "sources": [{ "url": "https://www.tpvision.com/about-us", "label": "...", "retrievedAt": "2026-12-04" }] }
+  ]
+  ```
+
+  `categories` holds known vertical ids (list in the schema, `$defs/verticalId`),
+  `company-id` must have a `brands/<id>.json` file, `sources` is never empty, and
+  a vertical appears at most once per brand. Without a checked source, write
+  nothing.
 - `brands/<id>.json` — one file per company, holding the enriched v3 record.
 - `schema/*.json` — JSON Schema (draft 2020-12) for both files. CI validates
-  every file against them (`scripts/validate.py`).
+  every file against them (`scripts/validate.py`), plus the cross-file rules of
+  `manufacturers`.
 - `scripts/migrate_v2_to_v3.py` — one-shot v2 → v3 migration (already applied).
 
 ## Company schema (v3)

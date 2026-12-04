@@ -34,10 +34,30 @@
                 "count": { "type": "integer" }
               }
             }
+          },
+          "manufacturers": {
+            "comment": "Real manufacturer per open4goods vertical; overrides company-id for the listed verticals only. scripts/validate.py also checks that company-id exists in brands/ and that a vertical appears once per brand.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["categories", "company-id", "sources"],
+              "additionalProperties": false,
+              "properties": {
+                "categories": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/verticalId" } },
+                "company-id": { "type": "string", "minLength": 1 },
+                "sources": { "$ref": "company.schema.json#/$defs/sources", "minItems": 1 }
+              }
+            }
           }
         }
       }
     },
     "suggestions": { "type": "array" }
+  },
+  "$defs": {
+    "verticalId": {
+      "comment": "Vertical ids of open4goods (key id of verticals/src/main/resources/verticals/*.yml), enabled or not. Add an id here when open4goods adds a vertical.",
+      "enum": ["air-conditioner", "dishwasher", "freezer", "oven", "refrigerator", "smartphones", "tv", "washing-machine", "wine-cooler"]
+    }
   }
 }
