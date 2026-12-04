@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "brands": [
     {
       "canonicalName": "SAMSUNG",
@@ -50,6 +50,21 @@
       "canonicalName": "PHILIPS",
       "normalizedName": "PHILIPS",
       "company-id": "koninklijke-philips-nv",
+      "manufacturers": [
+        {
+          "categories": [
+            "tv"
+          ],
+          "company-id": "tp-vision-europe-bv",
+          "sources": [
+            {
+              "url": "https://www.tpvision.com/about-us",
+              "label": "TP Vision: develops, manufactures and markets Philips-branded TV products in Europe",
+              "retrievedAt": "2026-12-04"
+            }
+          ]
+        }
+      ],
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
@@ -318,6 +333,31 @@
       "canonicalName": "SHARP",
       "normalizedName": "SHARP",
       "company-id": "sharp-corp",
+      "manufacturers": [
+        {
+          "categories": [
+            "tv"
+          ],
+          "company-id": "sharp-consumer-electronics-poland-sp-z-o-o",
+          "sources": [
+            {
+              "url": "https://www.sharpconsumer.com/terms-conditions/",
+              "label": "sharpconsumer.com, the European Sharp TV site, is operated by Sharp Consumer Electronics Poland",
+              "retrievedAt": "2026-12-04"
+            },
+            {
+              "url": "https://www.prnewswire.co.uk/news-releases/stronger-together-sharp-corporation-acquires-majority-stake-in-skytec-umc-ltd-614451973.html",
+              "label": "UMC, 22 Feb 2017: new Sharp subsidiary for the manufacturing and sale of Sharp audio-visual products in Europe, including the plant in Poland",
+              "retrievedAt": "2026-12-04"
+            },
+            {
+              "url": "https://api.gleif.org/api/v1/lei-records/259400N7RQN7AJKH2V14",
+              "label": "GLEIF: direct parent Sharp Corporation",
+              "retrievedAt": "2026-12-04"
+            }
+          ]
+        }
+      ],
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
