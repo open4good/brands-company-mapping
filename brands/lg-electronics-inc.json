@@ -9,5 +9,25 @@
   "manufacturing": [],
   "scores": {},
   "xmetas": [],
-  "provenance": null
+  "commitments": [
+    {
+      "type": "sbti_validated",
+      "value": true,
+      "detail": "1.5°C",
+      "url": "https://sciencebasedtargets.org/target-dashboard",
+      "retrievedAt": "2026-12-06"
+    },
+    {
+      "type": "cdp_score",
+      "value": true,
+      "detail": "B (2026)",
+      "url": "https://www.cdp.net/en/data/scores",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "004",
+    "updatedAt": "2026-12-06"
+  }
 }

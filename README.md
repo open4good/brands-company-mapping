@@ -52,8 +52,11 @@ with every fact carrying its source URL and retrieval date.
   "hq": { "country": "US", "city": "Cupertino", "lat": 37.33, "lon": -122.01, "sources": [] },
   "manufacturing": [
     { "categories": ["tv"], "country": "CN", "city": "Zhengzhou",
-      "lat": 34.74, "lon": 113.62, "type": "factory", "operator": "Foxconn",
-      "sources": [{ "url": "https://opensupplyhub.org/...", "label": "Open Supply Hub", "retrievedAt": "2026-06-01" }] }
+      "lat": 34.74, "lon": 113.62, "type": "factory", "confidence": "group_factory", "operator": "Foxconn",
+      "sources": [{ "url": "https://...", "label": "Supplier list 2025", "retrievedAt": "2026-06-01" }] },
+    { "categories": ["washing-machine"], "country": "TR", "type": "factory",
+      "confidence": "merchant_declared_country",
+      "sources": [{ "url": "https://...", "label": "Merchant offer", "retrievedAt": "2026-06-01" }] }
   ],
   "scores": {
     "cdp": { "value": 7, "rating": "A-", "scale": { "min": 0, "max": 8, "higherIsBetter": true },
@@ -63,7 +66,13 @@ with every fact carrying its source URL and retrieval date.
     { "key": "certification.bcorp", "type": "certification", "value": "Certified since 2022",
       "url": "https://...", "retrievedAt": "2026-06-01" }
   ],
-  "provenance": { "maintainedBy": "brands-maintenance", "batch": "001", "updatedAt": "2026-06-12" }
+  "commitments": [
+    { "type": "sbti_validated", "value": true, "detail": "1.5°C",
+      "url": "https://sciencebasedtargets.org/target-dashboard", "retrievedAt": "2026-12-06" },
+    { "type": "cdp_score", "value": true, "detail": "A- (2026)",
+      "url": "https://www.cdp.net/en/data/scores", "retrievedAt": "2026-12-06" }
+  ],
+  "provenance": { "maintainedBy": "maintenance-marques", "batch": "004", "updatedAt": "2026-12-06" }
 }
 ```
 
@@ -72,9 +81,21 @@ Key rules enforced by the schema:
 - **Manufacturing is category-aware**: `categories` holds open4goods vertical ids;
   an empty list means the site applies to all categories. A company can build TVs
   in one country and fridges in another.
-- **Coordinates are mandatory** on each manufacturing site — the runtime never
-  geocodes; the agent resolves coordinates at enrichment time.
-- **Everything is sourced**: manufacturing sites, scores and x-metas all require a
+- **Coordinates are optional** on a manufacturing site: a site known only at
+  country level has no `lat` / `lon`. When present, they go together and are
+  resolved at enrichment time; the runtime never geocodes.
+- **Each site may carry a `confidence`**: `group_factory` (a factory of the group
+  for this category), `merchant_declared_country` (only the country declared by
+  the merchant is known) or `unknown` (the default when absent).
+- **`commitments` are sourced public commitments**, shown as yes / no badges:
+  `type` is `sbti_validated` (SBTi Target Dashboard), `cdp_score` (CDP public
+  scores or a score published by the company), `csrd_report` (sustainability
+  statement prepared under the ESRS) or `bcorp` (B Corp directory). `value`,
+  `url` and `retrievedAt` (`YYYY-MM-DD`) are mandatory; `detail` (short text, e.g.
+  the CDP grade) and `validUntil` are optional. A type appears at most once per
+  company. Write `value: false` only when the consulted source states it;
+  otherwise write no entry. Commitments never enter the ImpactScore.
+- **Everything is sourced**: manufacturing sites, scores, x-metas and commitments all require a
   source URL. No Sustainalytics score is curated here, and nudger no longer
   collects it: the Sustainalytics scraper was removed.
 

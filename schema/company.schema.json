@@ -38,6 +38,11 @@
       "type": "array",
       "items": { "$ref": "#/$defs/xmeta" }
     },
+    "commitments": {
+      "type": "array",
+      "comment": "Sourced public commitments, shown as yes / no badges, never part of the ImpactScore. value false only when the consulted source states it, otherwise no entry. One entry per type at most (scripts/validate.py).",
+      "items": { "$ref": "#/$defs/commitment" }
+    },
     "provenance": {
       "type": ["object", "null"],
       "additionalProperties": false,
@@ -64,16 +69,18 @@
     },
     "manufacturingSite": {
       "type": "object",
-      "comment": "Coordinates and at least one source are mandatory: the runtime never geocodes and every fact must be auditable.",
-      "required": ["country", "lat", "lon", "type", "sources"],
+      "comment": "At least one source is mandatory: every fact must be auditable. Coordinates are optional (site known only at country level) but go together: the runtime never geocodes.",
+      "required": ["country", "type", "sources"],
+      "dependentRequired": { "lat": ["lon"], "lon": ["lat"] },
       "additionalProperties": false,
       "properties": {
         "categories": { "type": "array", "items": { "type": "string" } },
         "country": { "type": "string", "minLength": 1 },
         "city": { "type": ["string", "null"] },
-        "lat": { "type": "number" },
-        "lon": { "type": "number" },
+        "lat": { "type": ["number", "null"] },
+        "lon": { "type": ["number", "null"] },
         "type": { "enum": ["factory", "assembly", "hq"] },
+        "confidence": { "enum": ["group_factory", "merchant_declared_country", "unknown"] },
         "operator": { "type": ["string", "null"] },
         "sources": { "$ref": "#/$defs/sources", "minItems": 1 }
       }
@@ -111,6 +118,20 @@
         "retrievedAt": { "type": "string" },
         "validUntil": { "type": ["string", "null"] },
         "lang": { "type": ["string", "null"] }
+      }
+    },
+    "isoDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "commitment": {
+      "type": "object",
+      "required": ["type", "value", "url", "retrievedAt"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["sbti_validated", "cdp_score", "csrd_report", "bcorp"] },
+        "value": { "type": "boolean" },
+        "detail": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "retrievedAt": { "$ref": "#/$defs/isoDate" },
+        "validUntil": { "oneOf": [{ "$ref": "#/$defs/isoDate" }, { "type": "null" }] }
       }
     }
   }
