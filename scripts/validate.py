@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Validate the brands-company-mapping referential and every company file
 against the v3 JSON schemas, then check the cross-file rules a schema cannot
-express: each `manufacturers[].company-id` exists in brands/ and a vertical is
-listed at most once per brand. Reports every violation, exits non-zero if any.
+express: each `manufacturers[].company-id` exists in brands/, a vertical is
+listed at most once per brand and a company lists each commitment type at most
+once. Reports every violation, exits non-zero if any.
 
 Usage: python3 scripts/validate.py
 Requires: pip install jsonschema (>= 4.18)
@@ -53,6 +54,19 @@ def check_manufacturers(referential: dict, company_ids: set) -> int:
     return errors
 
 
+def check_commitments(path: pathlib.Path) -> int:
+    """A company lists each commitment type at most once."""
+    errors = 0
+    seen = set()
+    for i, commitment in enumerate(load(path).get("commitments", [])):
+        kind = commitment.get("type")
+        if kind in seen:
+            print(f"  {path.relative_to(REPO)} :: commitments/{i}: type {kind!r} already listed", file=sys.stderr)
+            errors += 1
+        seen.add(kind)
+    return errors
+
+
 def main() -> int:
     company_schema = load(SCHEMA_DIR / "company.schema.json")
     root_schema = load(SCHEMA_DIR / "brands-company-mapping.schema.json")
@@ -66,6 +80,7 @@ def main() -> int:
     company_ids = set()
     for path in sorted((REPO / "brands").glob("*.json")):
         total += validate(path, company_validator)
+        total += check_commitments(path)
         company_ids.add(path.stem)
     companies = len(company_ids)
     total += check_manufacturers(load(REPO / "brands-company-mapping.json"), company_ids)

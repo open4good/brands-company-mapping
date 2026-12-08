@@ -9,5 +9,18 @@
   "manufacturing": [],
   "scores": {},
   "xmetas": [],
-  "provenance": null
+  "commitments": [
+    {
+      "type": "cdp_score",
+      "value": true,
+      "detail": "B (2026)",
+      "url": "https://www.cdp.net/en/data/scores",
+      "retrievedAt": "2026-12-06"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "004",
+    "updatedAt": "2026-12-06"
+  }
 }
