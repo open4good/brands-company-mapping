@@ -18,6 +18,11 @@
         "url": "https://www.wikidata.org/wiki/Q312",
         "label": "Wikidata",
         "retrievedAt": "2026-06-12"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/HWUPKR0MPOU8FGXBT394",
+        "label": "GLEIF",
+        "retrievedAt": "2026-12-14"
       }
     ]
   },
@@ -41,11 +46,28 @@
       "retrievedAt": "2026-06-12",
       "validUntil": null,
       "lang": "en"
+    },
+    {
+      "key": "controversy.adlc-25-d-02",
+      "type": "controversy",
+      "value": "Autorité de la concurrence, décision 25-D-02 du 31 mars 2025 : sanction de 150 000 000 € pour abus de position dominante dans la mise en œuvre du dispositif App Tracking Transparency (avril 2021 - juillet 2023). Apple Inc. est entreprise concernée. La décision fait l'objet d'un recours devant la cour d'appel de Paris.",
+      "url": "https://www.autoritedelaconcurrence.fr/en/decision/regarding-practices-implemented-sector-mobile-application-advertising-ios-devices",
+      "retrievedAt": "2026-12-14",
+      "lang": "fr"
+    }
+  ],
+  "commitments": [
+    {
+      "type": "sbti_validated",
+      "value": true,
+      "detail": "Near-term 1.5°C (FY2030) validé",
+      "url": "https://sciencebasedtargets.org/target-dashboard",
+      "retrievedAt": "2026-12-14"
     }
   ],
   "provenance": {
-    "maintainedBy": "brands-maintenance",
-    "batch": "001",
-    "updatedAt": "2026-06-12"
+    "maintainedBy": "maintenance-marques",
+    "batch": "005",
+    "updatedAt": "2026-12-14"
   }
 }
