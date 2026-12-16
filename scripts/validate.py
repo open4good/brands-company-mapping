@@ -2,8 +2,9 @@
 """Validate the brands-company-mapping referential and every company file
 against the v3 JSON schemas, then check the cross-file rules a schema cannot
 express: each `manufacturers[].company-id` exists in brands/, a vertical is
-listed at most once per brand and a company lists each commitment type at most
-once. Reports every violation, exits non-zero if any.
+listed at most once per brand, a company lists each commitment type at most
+once, and every Baromètre SAV note points to a declared edition and family.
+Reports every violation, exits non-zero if any.
 
 Usage: python3 scripts/validate.py
 Requires: pip install jsonschema (>= 4.18)
@@ -54,6 +55,48 @@ def check_manufacturers(referential: dict, company_ids: set) -> int:
     return errors
 
 
+def check_service_barometer(referential: dict) -> int:
+    """Cross-entry rules of the Baromètre SAV: unique edition and family ids,
+    publisher brands present in the referential, and each brand note pointing
+    to a declared edition and to a family of that edition, once per brand."""
+    errors = 0
+    families_by_edition = {}
+    canonical_names = {brand.get("canonicalName") for brand in referential.get("brands", [])}
+    for i, edition in enumerate(referential.get("serviceBarometerEditions", [])):
+        where = f"brands-company-mapping.json :: serviceBarometerEditions/{i}"
+        edition_id = edition.get("edition")
+        if edition_id in families_by_edition:
+            print(f"  {where}: edition {edition_id!r} already declared", file=sys.stderr)
+            errors += 1
+        families = set()
+        for family in edition.get("families", []):
+            if family.get("family") in families:
+                print(f"  {where}: family {family.get('family')!r} already declared", file=sys.stderr)
+                errors += 1
+            families.add(family.get("family"))
+        families_by_edition[edition_id] = families
+        for publisher in edition.get("publisherBrands", []):
+            if publisher not in canonical_names:
+                print(f"  {where}: publisher brand {publisher!r} is not a canonicalName", file=sys.stderr)
+                errors += 1
+    for brand in referential.get("brands", []):
+        seen = set()
+        for i, rating in enumerate(brand.get("serviceBarometer", [])):
+            where = f"brands-company-mapping.json :: {brand.get('canonicalName')}/serviceBarometer/{i}"
+            edition_id, family = rating.get("edition"), rating.get("family")
+            if edition_id not in families_by_edition:
+                print(f"  {where}: edition {edition_id!r} is not declared", file=sys.stderr)
+                errors += 1
+            elif family not in families_by_edition[edition_id]:
+                print(f"  {where}: family {family!r} is not in edition {edition_id!r}", file=sys.stderr)
+                errors += 1
+            if (edition_id, family) in seen:
+                print(f"  {where}: edition {edition_id!r} family {family!r} already listed", file=sys.stderr)
+                errors += 1
+            seen.add((edition_id, family))
+    return errors
+
+
 def check_commitments(path: pathlib.Path) -> int:
     """A company lists each commitment type at most once."""
     errors = 0
@@ -83,7 +126,9 @@ def main() -> int:
         total += check_commitments(path)
         company_ids.add(path.stem)
     companies = len(company_ids)
-    total += check_manufacturers(load(REPO / "brands-company-mapping.json"), company_ids)
+    referential = load(REPO / "brands-company-mapping.json")
+    total += check_manufacturers(referential, company_ids)
+    total += check_service_barometer(referential)
 
     if total:
         print(f"FAILED: {total} violation(s)", file=sys.stderr)
