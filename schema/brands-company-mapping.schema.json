@@ -8,6 +8,11 @@
   "properties": {
     "version": { "const": 3 },
     "updatedAt": { "type": "string" },
+    "serviceBarometerEditions": {
+      "comment": "Editions of the Fnac Darty Baromètre SAV and their family → vertical table. Data only: no product is routed here. scripts/validate.py also checks that edition and family ids are unique and that each publisherBrands entry is a canonicalName of this file.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/serviceBarometerEdition" }
+    },
     "brands": {
       "type": "array",
       "items": {
@@ -48,6 +53,11 @@
                 "sources": { "$ref": "company.schema.json#/$defs/sources", "minItems": 1 }
               }
             }
+          },
+          "serviceBarometer": {
+            "comment": "Fnac Darty Baromètre SAV notes of this commercial brand, one entry per edition × family. Display only, never part of the ImpactScore. scripts/validate.py also checks that the edition is declared in serviceBarometerEditions, that the family belongs to it and that an edition × family pair appears once per brand.",
+            "type": "array",
+            "items": { "$ref": "#/$defs/serviceBarometerRating" }
           }
         }
       }
@@ -58,6 +68,82 @@
     "verticalId": {
       "comment": "Vertical ids of open4goods (key id of verticals/src/main/resources/verticals/*.yml), enabled or not. Add an id here when open4goods adds a vertical.",
       "enum": ["air-conditioner", "dishwasher", "freezer", "oven", "refrigerator", "smartphones", "tv", "washing-machine", "wine-cooler"]
+    },
+    "isoDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "httpsUrl": { "type": "string", "pattern": "^https://" },
+    "editionId": { "type": "string", "pattern": "^[0-9]{4}$" },
+    "familyId": {
+      "comment": "Kebab-case, no accent. The site labels it with the i18n key brands.barometer.families.<id>.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "barometerNote": {
+      "comment": "Note out of 200, as published. A note the source does not publish is left out, never written as 0.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "serviceBarometerEdition": {
+      "type": "object",
+      "required": ["edition", "number", "period", "publishedAt", "url", "methodologyUrl", "publisherBrands", "families"],
+      "additionalProperties": false,
+      "properties": {
+        "edition": { "$ref": "#/$defs/editionId" },
+        "number": { "type": "integer", "minimum": 1 },
+        "period": { "type": "string", "minLength": 1 },
+        "publishedAt": { "$ref": "#/$defs/isoDate" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "methodologyUrl": { "$ref": "#/$defs/httpsUrl" },
+        "publisherBrands": {
+          "comment": "Brands of the distributor that publishes the barometer (Darty's Proline), shown with that mention.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "families": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["family", "label", "verticalIds"],
+            "additionalProperties": false,
+            "properties": {
+              "family": { "$ref": "#/$defs/familyId" },
+              "label": {
+                "comment": "Family label exactly as the barometer writes it. Source trace only: the site reads the i18n key.",
+                "type": "string",
+                "minLength": 1
+              },
+              "verticalIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/verticalId" } },
+              "routing": {
+                "comment": "Attribute that splits a vertical between families. Without it, a family covers the whole vertical only when it is the single family of that vertical in the edition; otherwise no product is routed to it.",
+                "type": "object",
+                "required": ["attribute", "values"],
+                "additionalProperties": false,
+                "properties": {
+                  "attribute": { "type": "string", "pattern": "^[A-Z0-9_]+$" },
+                  "values": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "serviceBarometerRating": {
+      "type": "object",
+      "required": ["edition", "family", "url", "retrievedAt"],
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["reliability"] }, { "required": ["repairability"] }, { "required": ["durability"] }],
+      "properties": {
+        "edition": { "$ref": "#/$defs/editionId" },
+        "family": { "$ref": "#/$defs/familyId" },
+        "reliability": { "$ref": "#/$defs/barometerNote" },
+        "repairability": { "$ref": "#/$defs/barometerNote" },
+        "durability": { "$ref": "#/$defs/barometerNote" },
+        "url": { "$ref": "#/$defs/httpsUrl" },
+        "retrievedAt": { "$ref": "#/$defs/isoDate" }
+      }
     }
   }
 }

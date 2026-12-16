@@ -33,10 +33,41 @@ with every fact carrying its source URL and retrieval date.
   `company-id` must have a `brands/<id>.json` file, `sources` is never empty, and
   a vertical appears at most once per brand. Without a checked source, write
   nothing.
+- **Baromètre SAV Fnac Darty** (display only, never part of the ImpactScore).
+  The top-level `serviceBarometerEditions` array declares each edition and its
+  family → vertical table; a brand's optional `serviceBarometer` array holds its
+  notes, one entry per edition × family:
+
+  ```json
+  "serviceBarometerEditions": [
+    { "edition": "2026", "number": 9, "period": "juin 2025 à mai 2026", "publishedAt": "2026-10-08",
+      "url": "https://www.darty.com/barometre-sav", "methodologyUrl": "https://www.darty.com/barometre-sav/methodologie",
+      "publisherBrands": ["PROLINE"],
+      "families": [ { "family": "lave-linge-hublot", "label": "LAVE LINGE HUBLOT", "verticalIds": ["washing-machine"] } ] }
+  ],
+  "serviceBarometer": [
+    { "edition": "2026", "family": "lave-linge-hublot", "reliability": 160, "repairability": 142, "durability": 151,
+      "url": "https://www.darty.com/barometre-sav/...", "retrievedAt": "2026-12-16" }
+  ]
+  ```
+
+  Notes are integers from 0 to 200, as published; a note the source does not
+  publish is left out, never written as 0. `url` and `retrievedAt` are
+  mandatory. A family id is kebab-case without accent (the site labels it with
+  the i18n key `brands.barometer.families.<id>`); `label` keeps the barometer's
+  exact wording. `publisherBrands` lists the publisher's own brands by
+  `canonicalName`. An optional `routing` (`attribute`, `values`) splits a
+  vertical between families; without it, a family covers its vertical only when
+  it is the single family of that vertical in the edition.
+  `scripts/validate.py` checks that each note points to a declared edition and
+  to a family of it, once per brand. A new edition is declared by hand, then
+  `scripts/import_service_barometer.py <edition> <file.csv>` writes the notes
+  from the hand-entered CSV; brands absent from the referential are printed, not
+  created. Each edition has its report, e.g. `reports/service-barometer-2026.md`.
 - `brands/<id>.json` — one file per company, holding the enriched v3 record.
 - `schema/*.json` — JSON Schema (draft 2020-12) for both files. CI validates
   every file against them (`scripts/validate.py`), plus the cross-file rules of
-  `manufacturers`.
+  `manufacturers` and of the Baromètre SAV.
 - `scripts/migrate_v2_to_v3.py` — one-shot v2 → v3 migration (already applied).
 
 ## Company schema (v3)
