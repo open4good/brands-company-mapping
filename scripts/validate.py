@@ -57,7 +57,8 @@ def check_manufacturers(referential: dict, company_ids: set) -> int:
 
 def check_service_barometer(referential: dict) -> int:
     """Cross-entry rules of the Baromètre SAV: unique edition and family ids,
-    publisher brands present in the referential, and each brand note pointing
+    publisher brands present in the referential, one routing attribute per
+    vertical with values given to one family only, and each brand note pointing
     to a declared edition and to a family of that edition, once per brand."""
     errors = 0
     families_by_edition = {}
@@ -69,11 +70,28 @@ def check_service_barometer(referential: dict) -> int:
             print(f"  {where}: edition {edition_id!r} already declared", file=sys.stderr)
             errors += 1
         families = set()
+        routing_by_vertical = {}
         for family in edition.get("families", []):
             if family.get("family") in families:
                 print(f"  {where}: family {family.get('family')!r} already declared", file=sys.stderr)
                 errors += 1
             families.add(family.get("family"))
+            routing = family.get("routing")
+            if not routing:
+                continue
+            for vertical in family.get("verticalIds", []):
+                attribute, values = routing_by_vertical.setdefault(vertical, (routing.get("attribute"), set()))
+                if routing.get("attribute") != attribute:
+                    print(f"  {where}: family {family.get('family')!r} routes {vertical!r} on "
+                          f"{routing.get('attribute')!r}, another family on {attribute!r}", file=sys.stderr)
+                    errors += 1
+                    continue
+                shared = values & set(routing.get("values", []))
+                if shared:
+                    print(f"  {where}: family {family.get('family')!r} routes {vertical!r} values "
+                          f"{sorted(shared)} already given to another family", file=sys.stderr)
+                    errors += 1
+                values.update(routing.get("values", []))
         families_by_edition[edition_id] = families
         for publisher in edition.get("publisherBrands", []):
             if publisher not in canonical_names:

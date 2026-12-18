@@ -2,7 +2,8 @@
 
 - Date: 2026-12-16
 - Mode: additive schema (`serviceBarometerEditions`, `serviceBarometer`) and data of one edition
-- Tracking: GOU-4002 (brand lot 2, card L); loader in open4goods `services/brand` (GOU-3998, commit 8d5b0ea6)
+- Tracking: GOU-4002 (brand lot 2, card L); loader in open4goods `services/brand` (GOU-3998, commit 8d5b0ea6);
+  routing GOU-4407 (2026-12-18)
 - Display only: nothing here enters the ImpactScore. The `BRAND_RELIABILITY` criterion is a separate decision (GOU-3914).
 
 ## Source and transfer
@@ -59,23 +60,16 @@ Choices:
 - The barometer has no family for pose libre / encastrable dishwashers, combined, one-door fridges or mobile air
   conditioners: those ids of the open4goods list are not used. "Cave de service" and "Climatiseur" are the
   barometer's own families; they are not renamed to "cave à vin" or "climatiseur mobile".
-- **No `routing` is written.** The routing values must be measured on the products of each vertical, which belongs
-  to the score card (GOU-3914). Until then, a family covers its vertical only when it is the vertical's single
-  family (`dishwasher`, `smartphones`, `wine-cooler`, `air-conditioner`); in `tv`, `washing-machine`, `refrigerator`,
-  `freezer` and `oven`, no product can be given a family. Candidate attributes for GOU-3914:
-  `DISPLAY_TECHNOLOGY` (`OLED` against the LCD-based values) for TV; `LOADING_TYPE` (`FRONTAL`, `TOP`) for washing
-  machines, without a known attribute for washer-dryers; `REFRIGERATOR_TYPE` (`CONGÉLATEUR BAS`,
-  `CONGÉLATEUR HAUT`, `TABLE TOP`, `PORTE FRANÇAISE`, `STYLE AMÉRICAIN`, `CÔTE-À-CÔTE`) for fridges and
-  (`CONGÉLATEUR VERTICAL`, `CONGÉLATEUR COFFRE`) for freezers; `OVEN_INSTALLATION_TYPE` (`ENCASTRABLE`) and
-  `OVEN_ENERGY_TYPE` for ovens and cookers.
+- **Routing**: written by GOU-4407 (2026-12-18) on 9 families, see "Routing" below. Families without `routing` in
+  a multi-family vertical receive no product.
 
 ## Real coverage by vertical
 
 Measured on 2026-12-16 on production (`products-moustik`, Elasticsearch read connector): rated products
 (`scores.ECOSCORE.value` present) by vertical and `attributes.referentielAttributes.BRAND`, the brand resolved through
 the canonical names and synonyms of this referential. "Covered" counts the rated products whose brand has a note
-in at least one family of the vertical. It is an upper bound: with the routing above, a product only gets the note of
-its own family, and multi-family verticals get none until the routing exists.
+in at least one family of the vertical. It is an upper bound: a product only gets the note of its own family. Coverage after routing is in the next
+section.
 
 | Vertical | Rated products | Families | Noted brands | Top 30 ≥ 2 % noted | Top 30 ≥ 2 % without a note | Covered (upper bound) | 2026-12-07 cap (study § 2.1) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -93,6 +87,111 @@ its own family, and multi-family verticals get none until the routing exists.
 brands of the top 30 (batch 002) that weigh at least 2 % of the vertical's rated products, the rule of the study's
 cap. The barometer lists a brand from 2 % of Fnac Darty's sales in a family, so brands little sold there (Blackview,
 Oukitel, Falcon) are absent, as the study expected.
+
+## Routing (GOU-4407)
+
+Measured on 2026-12-18 on production (`products-moustik`, Elasticsearch read connector, `target: "prod"`): rated
+products (`scores.ECOSCORE.value` present) of each multi-family vertical, `terms` and `missing` aggregations on
+`attributes.indexed.<key>.value`, and an export of the 14 880 rated products of `tv`, `washing-machine`,
+`refrigerator` and `oven` (brand, routing attributes, merchant categories) for the coverage. Values are written
+exactly as indexed, accents kept. Rule of the study (GOU-3874 § 3): a product gets the note of its family; when the
+attribute cannot choose between families, or is missing, it gets none. All families of a vertical route on one
+attribute and a value belongs to one family only (`scripts/validate.py`).
+
+### `tv`: `DISPLAY_TECHNOLOGY`
+
+| Value | Rated products | Family |
+| --- | --- | --- |
+| `LED` | 2 518 | `tv-led` |
+| `QLED` | 1 004 | `tv-led` |
+| `OLED` | 549 | `tv-oled` |
+| `LCD` | 261 | `tv-led` |
+| `QNED` | 12 | `tv-led` |
+| `MINI LED` | 1 | `tv-led` |
+| missing | 92 | none |
+
+QLED, QNED and Mini LED are LCD panels with an LED backlight; the barometer has no family for them, so they go to
+TV LED. Darty's family pages could not be read to confirm it (403 to automated reads).
+
+### `washing-machine`: `LOADING_TYPE`
+
+| Value | Rated products | Family |
+| --- | --- | --- |
+| `FRONTAL` | 2 050 | none (hublot or séchant) |
+| `TOP` | 303 | `lave-linge-top` |
+| missing | 1 255 | none |
+
+No indexed attribute marks washer-dryers (`INSTALLATION_TYPE`: `POSE LIBRE` 3 240, `ENCASTRABLE` 128, `INTÉGRÉ` 6;
+`PRODUCT_TYPE` and `TYPE_DE_PRODUIT` absent). `FRONTAL` holds both families: 405 of the 2 050 `FRONTAL` products have
+a merchant category naming a washer-dryer ("LAVE-LINGE SECHANT", "MACHINES A LAVER AVEC SECHE LINGE", "WASHER
+DRYERS"). Routing `FRONTAL` to `lave-linge-hublot` would give them the front-loader note, so `lave-linge-hublot` and
+`lave-linge-sechant` get no routing. With `FRONTAL` routed to hublot, covered products would be 1 880 (52.1 %).
+
+### `refrigerator`: `REFRIGERATOR_TYPE`
+
+| Value | Rated products | Family |
+| --- | --- | --- |
+| `CONGÉLATEUR BAS` | 413 | `refrigerateur-congelateur-en-bas` |
+| `TIROIR` | 103 | none |
+| `CONGÉLATEUR HAUT` | 63 | `refrigerateur-congelateur-en-haut` |
+| `CÔTE-À-CÔTE` | 27 | `refrigerateur-americain` |
+| `PORTE FRANÇAISE` | 20 | `refrigerateur-multi-portes` |
+| `TABLE TOP` | 20 | `refrigerateur-sous-plan` |
+| `STYLE AMÉRICAIN` | 15 | `refrigerateur-americain` |
+| `CONGÉLATEUR COFFRE` | 3 | none |
+| `CONGÉLATEUR VERTICAL` | 3 | none |
+| missing | 3 469 | none |
+
+`refrigerateur-armoire` has no value of this attribute and gets no routing. Alternative measured: `OPENING_TYPE`
+(`CONGÉLATEUR BAS` 396, `TIROIR` 155, `AMERICAIN` 153, `CONGÉLATEUR HAUT` 107, `ARMOIRE` 73, `1 PORTE` 51,
+`2 PORTES` 31, `SIDE-BY-SIDE` 29, missing 3 141) would cover 396 products (9.6 %) and reach armoire, but loses
+multi-portes and sous-plan, and the two attributes disagree on the same products (`OPENING_TYPE` `AMERICAIN`:
+`REFRIGERATOR_TYPE` `TIROIR` 14, `STYLE AMÉRICAIN` 7, `PORTE FRANÇAISE` 3). Both are missing on 3 008 products (72.7 %).
+
+### `oven`: `OVEN_INSTALLATION_TYPE`
+
+| Value | Rated products | Family |
+| --- | --- | --- |
+| `ENCASTRABLE` | 337 | `four-encastrable` |
+| `INTÉGRÉ` | 334 | none |
+| `POSE LIBRE` | 241 | none (cookers and free-standing ovens) |
+| missing | 1 787 | none |
+
+The four cooker families (`cuisiniere-induction`, `cuisiniere-mixte`, `cuisiniere-vitroceramique`, `gaziniere`)
+differ by hob type, which no indexed attribute holds (`OVEN_ENERGY_TYPE` is the oven's energy: `ELECTRIQUE` 2 640,
+`GAZ` 59): no routing. `INTÉGRÉ` is left out: 38 of its 334 products are cookers by `TYPE_DE_PRODUIT` (`CUISINIÈRE`
+24, `FREESTANDING COOKER` 14), against 1 of 337 for `ENCASTRABLE`; with it, covered products would be 305 (11.3 %).
+
+### `freezer`: no routing
+
+`INSTALLATION_TYPE` is `POSE LIBRE` (514) or `ENCASTRABLE` (65) on the 579 rated freezers and does not separate
+upright from chest; `REFRIGERATOR_TYPE`, `OPENING_TYPE` and `PRODUCT_TYPE` are absent on all of them.
+`congelateur-armoire` and `congelateur-coffre` get no routing.
+
+### Coverage after routing
+
+Covered: rated products routed to a family in which their brand (canonical name or synonym of this referential)
+has a reliability note. Without Proline: the publisher's brand is left out of the score input (study § 5).
+Single-family verticals are not changed by routing; their figures are those of 2026-12-16 above.
+
+| Vertical | Rated products | Routed | Covered | Covered without Proline | No value, attribute missing | Upper bound (2026-12-16) |
+| --- | --- | --- | --- | --- | --- | --- |
+| tv | 4 437 | 4 345 | 3 452 (77.8 %) | 3 439 (77.5 %) | 92 (2.1 %) | 79 % |
+| washing-machine | 3 608 | 303 | 241 (6.7 %) | 238 (6.6 %) | 1 255 (34.8 %), and 2 050 `FRONTAL` (56.8 %) | 79 % |
+| refrigerator | 4 136 | 558 | 345 (8.3 %) | 336 (8.1 %) | 3 469 (83.9 %) | 51 % |
+| oven | 2 699 | 337 | 165 (6.1 %) | 162 (6.0 %) | 1 787 (66.2 %) | 43 % |
+| freezer | 579 | 0 | 0 | 0 | 579 (100 %, no separating attribute) | 37 % |
+| dishwasher | single family | | | | | 64 % |
+| smartphones | single family | | | | | 39 % |
+| wine-cooler | single family | | | | | 11 % |
+| air-conditioner | single family | | | | | 5 % |
+
+Covered by family: `tv-led` 2 942, `tv-oled` 510, `lave-linge-top` 241, `refrigerateur-congelateur-en-bas` 291,
+`refrigerateur-americain` 32, `refrigerateur-multi-portes` 17, `refrigerateur-congelateur-en-haut` 4,
+`refrigerateur-sous-plan` 1, `four-encastrable` 165.
+
+Outside TV, coverage is limited by attributes, not by the barometer: a washer-dryer marker, a fridge type filled on
+more products, a freezer type (upright or chest) and a cooker hob type would each be an open4goods change.
 
 ## Barometer brands absent from the referential (not written)
 
@@ -124,6 +223,6 @@ below can then be written by running the import again. Rated products: productio
 
 ## Not done here
 
-- Routing of products to families, and any use in a score (GOU-3914).
+- Any use in a score (GOU-3914); the routing of products to families is data only (GOU-4407).
 - i18n labels of the new family ids (open4goods, before card M).
 - Brand entries for the 10 brands above.
