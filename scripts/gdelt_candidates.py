@@ -26,7 +26,8 @@ validated it (with a `review`).
 
 Rate: two calls are at least 10 s apart. A refusal (HTTP 429 or GDELT's
 "Please limit requests" message) is retried after 20 s, then 40 s; at the third
-refusal the script stops, writes the candidates already collected and exits 3.
+refusal the script stops, writes the candidates already collected, lists the
+brands not called in `errors` and exits 3.
 
 Exit codes: 0 all brands collected; 1 a brand failed (HTTP error, invalid JSON,
 no company file), the others are written; 2 usage error; 3 stopped on GDELT's
@@ -68,6 +69,9 @@ USER_AGENT = "open4good-brands-company-mapping/gdelt_candidates (+https://github
 RATE_LIMIT_MESSAGE = "please limit requests"
 
 EXIT_OK, EXIT_BRAND_FAILED, EXIT_USAGE, EXIT_RATE_LIMITED = 0, 1, 2, 3
+
+
+NOT_CALLED = "not called: stopped on GDELT's rate limit"
 
 
 class RateLimited(Exception):
@@ -119,14 +123,15 @@ class Client:
                 continue
             if status != 200:
                 raise BrandFailed(f"HTTP {status}: {body[:200].strip()}")
+            if not body.strip():  # GDELT says "no article" with {}: an empty answer may be a silent rate limit
+                raise BrandFailed(f"HTTP {status} with an empty body {body[:80]!r}, not GDELT's {{}} for no article")
             try:
-                payload = json.loads(body) if body.strip() else {}
+                payload = json.loads(body, strict=False)  # a raw tab in a title must not fail the brand
             except json.JSONDecodeError:
                 raise BrandFailed(f"invalid JSON: {body[:200].strip()}") from None
             if not isinstance(payload, dict) or not isinstance(payload.get("articles", []), list):
                 raise BrandFailed("JSON without an articles list")
             if not payload.get("articles"):
-                # tells "no article" ({}) from an empty answer in the run log
                 self.log(f"GDELT HTTP {status}: no article, body {body.strip()[:80]!r}, for {query!r}")
             return payload.get("articles", [])
         raise RateLimited(f"GDELT refused {MAX_REFUSALS} times in a row (rate limit); stopped")
@@ -189,9 +194,12 @@ def candidate(brand, article):
 def collect(queries, client):
     """(candidates, counts, errors, rate_limited) for {brand: newsQuery}; counts gives, per collected brand,
     the articles received, kept and dropped by reason ("duplicate", "not a French source" or the rule of
-    validate.py the article breaks)."""
+    validate.py the article breaks). Every brand is in counts or in errors, those not called after a
+    rate-limit stop included."""
     candidates, counts, errors = [], [], []
-    for brand, query in queries.items():
+    brands = list(queries)
+    for i, brand in enumerate(brands):
+        query = queries[brand]
         try:
             articles = client.articles(query)
         except BrandFailed as e:
@@ -200,6 +208,7 @@ def collect(queries, client):
             continue
         except RateLimited as e:
             errors.append({"brand": brand, "error": str(e)})
+            errors += [{"brand": later, "error": NOT_CALLED} for later in brands[i + 1:]]
             return candidates, counts, errors, True
         urls, titles, dropped = set(), set(), collections.Counter()
         for article in articles:
@@ -297,8 +306,10 @@ def main(argv=None, client=None):
         args.output.write_text(text, encoding="utf-8")
     print(f"{len(candidates)} candidate(s) for {len(queries)} brand(s), {len(errors)} error(s)", file=sys.stderr)
     if rate_limited:
-        print("STOPPED: GDELT rate limit reached 3 times in a row; the candidates already collected are written. "
-              "Run again later, or through the 'GDELT candidates' GitHub Actions workflow.", file=sys.stderr)
+        not_called = sum(error["error"] == NOT_CALLED for error in errors)
+        print(f"STOPPED: GDELT rate limit reached 3 times in a row; the candidates already collected are written, "
+              f"{not_called} brand(s) not called are listed in errors. "
+              f"Run again later, or through the 'GDELT candidates' GitHub Actions workflow.", file=sys.stderr)
         return EXIT_RATE_LIMITED
     return EXIT_BRAND_FAILED if errors else EXIT_OK
 

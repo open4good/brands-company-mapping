@@ -91,13 +91,32 @@ class ClientTest(unittest.TestCase):
             FakeGdelt((500, "oops")).client().articles("a")
 
     def test_no_result_is_empty_and_logged_with_the_body(self):
-        for body in ("{}", "", '{"articles": []}'):
+        for body in ("{}", '{"articles": []}'):
             with self.subTest(body=body):
                 fake, logs = FakeGdelt((200, body)), []
                 client = fake.client()
                 client.log = logs.append
                 self.assertEqual([], client.articles("a"))
                 self.assertEqual([f"GDELT HTTP 200: no article, body {body!r}, for 'a'"], logs)
+
+    def test_empty_body_fails_the_brand(self):
+        """{} is GDELT's "no article"; an empty answer may be a silent rate limit, so it must show."""
+        for body in ("", "  \n"):
+            with self.subTest(body=body):
+                with self.assertRaises(gc.BrandFailed) as raised:
+                    FakeGdelt((200, body)).client().articles("a")
+                self.assertIn(f"HTTP 200 with an empty body {body!r}", str(raised.exception))
+
+    def test_raw_control_character_in_a_title_keeps_the_brand(self):
+        body = json.dumps({"articles": [gdelt_article("https://a.fr/1", "Samsung\tGalaxy  S27"),
+                                        gdelt_article("https://a.fr/2", "Samsung\x01Galaxy")]})
+        body = body.replace("\\t", "\t").replace("\\u0001", "\x01")
+        self.assertIn("\t", body)
+        candidates, counts, errors, _ = gc.collect({"SAMSUNG": "a"}, FakeGdelt((200, body)).client())
+        self.assertEqual([], errors)
+        self.assertEqual(["Samsung Galaxy S27"], [c["title"] for c in candidates])
+        self.assertEqual({"title is blank, longer than 300 characters or holds markup or control characters": 1},
+                         counts[0]["dropped"])
 
 
 class CandidateTest(unittest.TestCase):
@@ -256,14 +275,20 @@ class MainTest(unittest.TestCase):
         self.assertFalse((gc.BRANDS_DIR / "candidates.json").exists())
 
     def test_rate_limit_stops_with_distinct_code_and_keeps_collected_candidates(self):
+        self.write_referential(*[{"canonicalName": name, "company-id": company, "newsQuery": f'"{name}"'}
+                                 for name, company in (("LG", "lg"), ("SAMSUNG", "samsung"), ("ACER", "acer"))])
         fake = FakeGdelt(ok(gdelt_article("https://a.fr/1", "LG")),
                          (429, RATE_LIMIT_BODY), (429, RATE_LIMIT_BODY), (429, RATE_LIMIT_BODY))
-        code, stdout, stderr = self.run_main(fake, "--brand", "LG", "--brand", "SAMSUNG")
+        code, stdout, stderr = self.run_main(fake)
         self.assertEqual(gc.EXIT_RATE_LIMITED, code)
         self.assertIn("STOPPED: GDELT rate limit", stderr)
+        self.assertIn("1 brand(s) not called are listed in errors", stderr)
         result = json.loads(stdout)
         self.assertEqual(["LG"], [c["brand"] for c in result["candidates"]])
-        self.assertEqual("SAMSUNG", result["errors"][0]["brand"])
+        self.assertEqual(["LG"], [c["brand"] for c in result["counts"]])
+        self.assertEqual([("SAMSUNG", "GDELT refused 3 times in a row (rate limit); stopped"), ("ACER", gc.NOT_CALLED)],
+                         [(e["brand"], e["error"]) for e in result["errors"]])
+        self.assertEqual(4, len(fake.calls))
 
     def test_invalid_json_fails_one_brand_and_keeps_the_others(self):
         fake = FakeGdelt((200, "not json"), ok(gdelt_article("https://a.fr/1", "LG")))
