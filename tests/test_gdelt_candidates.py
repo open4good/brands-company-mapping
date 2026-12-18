@@ -90,9 +90,14 @@ class ClientTest(unittest.TestCase):
         with self.assertRaises(gc.BrandFailed):
             FakeGdelt((500, "oops")).client().articles("a")
 
-    def test_no_result_is_empty(self):
-        self.assertEqual([], FakeGdelt((200, "{}")).client().articles("a"))
-        self.assertEqual([], FakeGdelt((200, "")).client().articles("a"))
+    def test_no_result_is_empty_and_logged_with_the_body(self):
+        for body in ("{}", "", '{"articles": []}'):
+            with self.subTest(body=body):
+                fake, logs = FakeGdelt((200, body)), []
+                client = fake.client()
+                client.log = logs.append
+                self.assertEqual([], client.articles("a"))
+                self.assertEqual([f"GDELT HTTP 200: no article, body {body!r}, for 'a'"], logs)
 
 
 class CandidateTest(unittest.TestCase):

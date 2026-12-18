@@ -119,14 +119,15 @@ class Client:
                 continue
             if status != 200:
                 raise BrandFailed(f"HTTP {status}: {body[:200].strip()}")
-            if not body.strip():
-                return []
             try:
-                payload = json.loads(body)
+                payload = json.loads(body) if body.strip() else {}
             except json.JSONDecodeError:
                 raise BrandFailed(f"invalid JSON: {body[:200].strip()}") from None
             if not isinstance(payload, dict) or not isinstance(payload.get("articles", []), list):
                 raise BrandFailed("JSON without an articles list")
+            if not payload.get("articles"):
+                # tells "no article" ({}) from an empty answer in the run log
+                self.log(f"GDELT HTTP {status}: no article, body {body.strip()[:80]!r}, for {query!r}")
             return payload.get("articles", [])
         raise RateLimited(f"GDELT refused {MAX_REFUSALS} times in a row (rate limit); stopped")
 
