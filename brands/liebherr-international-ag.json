@@ -6,7 +6,75 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "DE",
+      "city": "Ochsenhausen",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.liebherr.com/en-pt/fridges-freezers/virtual-tours-factories-3276036",
+          "label": "Liebherr, visites virtuelles des usines d'électroménager : Ochsenhausen, réfrigérateurs et congélateurs, en pose libre et intégrables",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator",
+        "freezer",
+        "wine-cooler"
+      ],
+      "country": "AT",
+      "city": "Lienz",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.liebherr.com/en-pt/fridges-freezers/virtual-tours-factories-3276036",
+          "label": "Liebherr, visites virtuelles des usines d'électroménager : Lienz, réfrigérateurs et congélateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.liebherr.com/en-gb/fridges-freezers/data-protection/uk-psti-legislation-3482202",
+          "label": "Liebherr Royaume-Uni, conformité PSTI : « most wine fridges and Monolith appliances are built in Lienz »",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "BG",
+      "city": "Marica",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.liebherr.com/en-pt/fridges-freezers/virtual-tours-factories-3276036",
+          "label": "Liebherr, visites virtuelles des usines d'électroménager : Marica, réfrigérateurs et congélateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.liebherr.com/en-gb/fridges-freezers/data-protection/uk-psti-legislation-3482202",
+          "label": "Liebherr Royaume-Uni, conformité PSTI : appareils en pose libre fabriqués à Marica",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": null

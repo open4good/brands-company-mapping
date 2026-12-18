@@ -77,7 +77,8 @@ with every fact carrying its source URL and retrieval date.
 - `scripts/manufacturing_coverage.py` — share of brand × vertical pairs for which
   the brand page displays at least one manufacturing site, by confidence, from a
   dated snapshot of `GET /brands/{slug}` (`--fetch` writes it under
-  `reports/data/`). Report of lot 3: `reports/manufacturing-sites-lot3-d1.md`.
+  `reports/data/`). Reports of lot 3: `reports/manufacturing-sites-lot3-d1.md` (brands 1 to 15) and
+  `reports/manufacturing-sites-lot3-d2.md` (brands 16 to 30, final coverage).
 
 ## Company schema (v3)
 

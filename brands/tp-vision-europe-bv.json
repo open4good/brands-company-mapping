@@ -27,7 +27,24 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "CN",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.tpvision.com/sus/TP-Vision-CSR-and-Sustainability-Report-2023.pdf",
+          "label": "TP Vision, rapport RSE et durabilité 2023, p. 14 : produits pour l'Europe expédiés depuis « the TP Vision factories in China »",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": {
