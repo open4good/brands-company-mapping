@@ -3,7 +3,7 @@
 - Date: 2026-12-16
 - Mode: additive schema (`serviceBarometerEditions`, `serviceBarometer`) and data of one edition
 - Tracking: GOU-4002 (brand lot 2, card L); loader in open4goods `services/brand` (GOU-3998, commit 8d5b0ea6);
-  routing GOU-4407 (2026-12-18)
+  routing GOU-4407 (2026-12-18), updated by GOU-4440
 - Display only: nothing here enters the ImpactScore. The `BRAND_RELIABILITY` criterion is a separate decision (GOU-3914).
 
 ## Source and transfer
@@ -167,6 +167,32 @@ differ by hob type, which no indexed attribute holds (`OVEN_ENERGY_TYPE` is the 
 `INSTALLATION_TYPE` is `POSE LIBRE` (514) or `ENCASTRABLE` (65) on the 579 rated freezers and does not separate
 upright from chest; `REFRIGERATOR_TYPE`, `OPENING_TYPE` and `PRODUCT_TYPE` are absent on all of them.
 `congelateur-armoire` and `congelateur-coffre` get no routing.
+
+### Update GOU-4440 (2026-12-18)
+
+open4goods PR [#4359](https://github.com/open4good/open4goods/pull/4359) derives two routing attributes from the
+merchant categories and offer titles when no datasource gives them (`valueDerivations`: a single value must remain,
+merchants that disagree give none):
+
+- `washing-machine` now routes on `WASHING_MACHINE_TYPE`: `FRONT_LOADING` to `lave-linge-hublot`, `TOP_LOADING` to
+  `lave-linge-top`, `WASHER_DRYER` to `lave-linge-sechant`. A washer-dryer signal ("LAVE-LINGE SECHANT", "MACHINES A
+  LAVER AVEC SECHE LINGE", "WASHER DRYERS", "lave-linge séchant" in two titles) wins over the loading type, so the
+  405 washer-dryers among the `FRONTAL` products no longer go to hublot. Simulated on the 3 608 rated products
+  (production export of 2026-12-18): 3 202 routed (88.7 %): hublot 2 253, washer-dryer 558, top 391; 47 with
+  front and top signals stay without value.
+- `freezer` routes on `FREEZER_TYPE`: `UPRIGHT_FREEZER` ("CONGELATEUR ARMOIRE", "CONGELATEUR PORTE", "CONGELATEUR
+  TOP", "congélateur armoire / vertical" in two titles) to `congelateur-armoire`, `CHEST_FREEZER` ("CONGELATEUR
+  COFFRE", "BAHUT") to `congelateur-coffre`. Simulated: 512 of the 579 rated freezers (88.4 %): armoire 354, coffre
+  158; 23 with both signals stay without value. Under-counter freezers with a door ("congélateur top") are upright
+  and go to armoire.
+- The neutral codes of open4goods GOU-4417 (`AMERICAN_STYLE`, `SIDE_BY_SIDE`, `BOTTOM_FREEZER`, `TOP_FREEZER`,
+  `TABLE_TOP`, `FRENCH_DOOR`, `BUILT_IN`, `MINI_LED`) are added next to the French values of the other families: the
+  indexed values switch to the codes at the next aggregation of each product, the French ones are removed once no
+  product holds them.
+
+The values exist in production after the open4goods release and the next batch; the coverage is measured again on
+beta after the batch (GOU-4440). `refrigerateur-armoire` and the refrigerator and oven derivations follow in
+open4goods PR 2/2.
 
 ### Coverage after routing
 

@@ -26,7 +26,8 @@
               "QLED",
               "LCD",
               "QNED",
-              "MINI LED"
+              "MINI LED",
+              "MINI_LED"
             ]
           }
         },
@@ -48,7 +49,13 @@
           "label": "LAVE LINGE HUBLOT",
           "verticalIds": [
             "washing-machine"
-          ]
+          ],
+          "routing": {
+            "attribute": "WASHING_MACHINE_TYPE",
+            "values": [
+              "FRONT_LOADING"
+            ]
+          }
         },
         {
           "family": "lave-linge-top",
@@ -57,9 +64,9 @@
             "washing-machine"
           ],
           "routing": {
-            "attribute": "LOADING_TYPE",
+            "attribute": "WASHING_MACHINE_TYPE",
             "values": [
-              "TOP"
+              "TOP_LOADING"
             ]
           }
         },
@@ -68,7 +75,13 @@
           "label": "LAVE LINGE SECHANT",
           "verticalIds": [
             "washing-machine"
-          ]
+          ],
+          "routing": {
+            "attribute": "WASHING_MACHINE_TYPE",
+            "values": [
+              "WASHER_DRYER"
+            ]
+          }
         },
         {
           "family": "lave-vaisselle",
@@ -87,7 +100,9 @@
             "attribute": "REFRIGERATOR_TYPE",
             "values": [
               "STYLE AMÉRICAIN",
-              "CÔTE-À-CÔTE"
+              "CÔTE-À-CÔTE",
+              "AMERICAN_STYLE",
+              "SIDE_BY_SIDE"
             ]
           }
         },
@@ -107,7 +122,8 @@
           "routing": {
             "attribute": "REFRIGERATOR_TYPE",
             "values": [
-              "CONGÉLATEUR BAS"
+              "CONGÉLATEUR BAS",
+              "BOTTOM_FREEZER"
             ]
           }
         },
@@ -120,7 +136,8 @@
           "routing": {
             "attribute": "REFRIGERATOR_TYPE",
             "values": [
-              "CONGÉLATEUR HAUT"
+              "CONGÉLATEUR HAUT",
+              "TOP_FREEZER"
             ]
           }
         },
@@ -133,7 +150,8 @@
           "routing": {
             "attribute": "REFRIGERATOR_TYPE",
             "values": [
-              "TABLE TOP"
+              "TABLE TOP",
+              "TABLE_TOP"
             ]
           }
         },
@@ -146,7 +164,8 @@
           "routing": {
             "attribute": "REFRIGERATOR_TYPE",
             "values": [
-              "PORTE FRANÇAISE"
+              "PORTE FRANÇAISE",
+              "FRENCH_DOOR"
             ]
           }
         },
@@ -155,14 +174,26 @@
           "label": "CONGÉLATEUR ARMOIRE",
           "verticalIds": [
             "freezer"
-          ]
+          ],
+          "routing": {
+            "attribute": "FREEZER_TYPE",
+            "values": [
+              "UPRIGHT_FREEZER"
+            ]
+          }
         },
         {
           "family": "congelateur-coffre",
           "label": "CONGÉLATEUR COFFRE",
           "verticalIds": [
             "freezer"
-          ]
+          ],
+          "routing": {
+            "attribute": "FREEZER_TYPE",
+            "values": [
+              "CHEST_FREEZER"
+            ]
+          }
         },
         {
           "family": "four-encastrable",
@@ -173,7 +204,8 @@
           "routing": {
             "attribute": "OVEN_INSTALLATION_TYPE",
             "values": [
-              "ENCASTRABLE"
+              "ENCASTRABLE",
+              "BUILT_IN"
             ]
           }
         },
