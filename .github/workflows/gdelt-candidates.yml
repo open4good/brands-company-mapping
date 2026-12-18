@@ -4,6 +4,8 @@ name: GDELT candidates
 # newsQuery (scripts/gdelt_candidates.py) from a GitHub runner, because GDELT
 # rate-limits the nudger build host. Read-only: the candidates are published as
 # an artifact, never committed. Download: gh run download <run-id> -n gdelt-candidates
+# Exit code 1 (a brand failed) or 3 (stopped on GDELT's rate limit) fails the job, and the artifact still
+# holds the candidates collected before; exit 2 (usage error) writes no file, so there is no artifact.
 
 on:
   workflow_dispatch:

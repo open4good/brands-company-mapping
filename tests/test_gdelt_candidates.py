@@ -13,6 +13,7 @@ from contextlib import redirect_stderr, redirect_stdout
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 import gdelt_candidates as gc  # noqa: E402
+import validate  # noqa: E402
 
 RATE_LIMIT_BODY = "Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries."
 
@@ -97,20 +98,37 @@ class ClientTest(unittest.TestCase):
 class CandidateTest(unittest.TestCase):
 
     def test_candidate_fields(self):
-        found = gc.candidate("SAMSUNG", gdelt_article("https://www.Example.fr/a?b=1", "  Un   titre  ", "20261215T083005Z"))
+        found, reason = gc.candidate("SAMSUNG", gdelt_article("https://www.Example.fr/a?b=1", "  Un   titre  ",
+                                                              "20261215T083005Z"))
+        self.assertIsNone(reason)
         self.assertEqual({"brand": "SAMSUNG", "title": "Un titre", "url": "https://www.Example.fr/a?b=1",
                           "domain": "example.fr", "seenAt": "2026-12-15T08:30:05Z"}, found)
 
     def test_articles_that_cannot_become_news_are_left_out(self):
-        for article in (gdelt_article("http://example.fr/a", "Titre"),
-                        gdelt_article("https://example.fr/a", "<b>Titre</b>"),
-                        gdelt_article("https://example.fr/a", "x" * 301),
-                        gdelt_article("https://example.fr/a", ""),
-                        gdelt_article("https://example.fr/a", "Titre", seendate="2026-12-15"),
-                        gdelt_article("https://example.be/a", "Titre", sourcecountry="Belgium"),
-                        gdelt_article("https://example.fr/a", "Title", language="English")):
+        for article, reason in (
+                (gdelt_article("http://example.fr/a", "Titre"), "url is not"),
+                (gdelt_article(None, "Titre"), "url is not"),
+                (gdelt_article("https://example.fr/a", "<b>Titre</b>"), "title is blank"),
+                (gdelt_article("https://example.fr/a", "x" * 301), "title is blank"),
+                (gdelt_article("https://example.fr/a", ""), "title is blank"),
+                (gdelt_article("https://example.fr/a", None), "title is blank"),
+                (gdelt_article("https://example.fr/a", "Titre", seendate="2026-12-15"), "seendate"),
+                (gdelt_article("https://example.be/a", "Titre", sourcecountry="Belgium"), "not a French source"),
+                (gdelt_article("https://example.fr/a", "Title", language="English"), "not a French source"),
+                ("https://example.fr/a", "not an object")):
             with self.subTest(article=article):
-                self.assertIsNone(gc.candidate("SAMSUNG", article))
+                found, why = gc.candidate("SAMSUNG", article)
+                self.assertIsNone(found)
+                self.assertIn(reason, why)
+
+    def test_urls_the_loader_cannot_parse_are_left_out(self):
+        """URLs https_host used to accept but java.net.URI refuses (CTO review of GOU-4476 part 1)."""
+        for url in ("https://example.fr/a%zz", "https://example.fr/50%-de-remise", "https://example.fr/x[1]",
+                    "https://example.fr/a#b#c", "https://example.fr:abc/a", "https://example.123/a"):
+            with self.subTest(url=url):
+                found, reason = gc.candidate("SAMSUNG", gdelt_article(url, "Titre"))
+                self.assertIsNone(found)
+                self.assertEqual("url is not an absolute https URL", reason)
 
     def test_dedup_by_url_and_title_per_brand(self):
         fake = FakeGdelt(ok(gdelt_article("https://a.fr/1", "Même titre"),
@@ -120,11 +138,22 @@ class CandidateTest(unittest.TestCase):
                          ok(gdelt_article("https://a.fr/1", "Même titre")))
         candidates, counts, errors, limited = gc.collect({"SAMSUNG": "a", "LG": "b"}, fake.client())
         self.assertEqual(([], False), (errors, limited))
-        self.assertEqual([{"brand": "SAMSUNG", "received": 4, "kept": 2}, {"brand": "LG", "received": 1, "kept": 1}],
-                         counts)
+        self.assertEqual([{"brand": "SAMSUNG", "received": 4, "kept": 2, "dropped": {"duplicate": 2}},
+                          {"brand": "LG", "received": 1, "kept": 1, "dropped": {}}], counts)
         self.assertEqual([("SAMSUNG", "https://a.fr/1"), ("SAMSUNG", "https://c.fr/3"), ("LG", "https://a.fr/1")],
                          [(c["brand"], c["url"]) for c in candidates])
         self.assertNotIn("socialimage", candidates[0])
+
+    def test_dropped_articles_are_counted_by_reason(self):
+        fake = FakeGdelt(ok(gdelt_article("https://a.fr/1", "Gardé"),
+                            gdelt_article("https://a.fr/2", "Belge", sourcecountry="Belgium"),
+                            gdelt_article("https://a.fr/3[1]", "Crochets"),
+                            gdelt_article("https://a.fr/4", "<b>Balise</b>"),
+                            gdelt_article("https://a.fr/1", "Gardé bis")))
+        _, counts, _, _ = gc.collect({"SAMSUNG": "a"}, fake.client())
+        self.assertEqual({"brand": "SAMSUNG", "received": 5, "kept": 1, "dropped": {
+            "duplicate": 1, "not a French source": 1, "url is not an absolute https URL": 1,
+            "title is blank, longer than 300 characters or holds markup or control characters": 1}}, counts[0])
 
 
 class MainTest(unittest.TestCase):
@@ -134,10 +163,17 @@ class MainTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.dir = pathlib.Path(directory.name)
         self.referential = self.dir / "referential.json"
-        self.referential.write_text(json.dumps({"version": 3, "brands": [
-            {"canonicalName": "SAMSUNG", "newsQuery": '"Samsung"'},
-            {"canonicalName": "LG", "newsQuery": '"LG Electronics"'},
-            {"canonicalName": "ACER"}]}), encoding="utf-8")
+        self.write_referential(
+            {"canonicalName": "SAMSUNG", "company-id": "samsung", "newsQuery": '"Samsung"'},
+            {"canonicalName": "LG", "company-id": "lg", "newsQuery": '"LG Electronics"'},
+            {"canonicalName": "ACER", "company-id": "acer"},
+            {"canonicalName": "BEKO", "company-id": "arcelik"})
+        (self.dir / "brands").mkdir()
+        for company in ("samsung", "lg", "acer"):
+            (self.dir / "brands" / f"{company}.json").write_text("{}", encoding="utf-8")
+
+    def write_referential(self, *brands):
+        self.referential.write_text(json.dumps({"version": 3, "brands": list(brands)}), encoding="utf-8")
 
     def run_main(self, fake, *args):
         stdout, stderr = io.StringIO(), io.StringIO()
@@ -155,6 +191,17 @@ class MainTest(unittest.TestCase):
         self.assertEqual(["https://a.fr/2", "https://a.fr/1"], [c["url"] for c in result["candidates"]])
         self.assertEqual(2, len(fake.calls))
 
+    def test_candidates_are_writable_as_is_once_reviewed(self):
+        fake = FakeGdelt(ok(gdelt_article("https://www.a.fr/1?x=[2]#haut", "Samsung : « 50 % » < 60 %"),
+                            gdelt_article("https://a.fr/2%zz", "URL refusée par java.net.URI")), ok())
+        _, stdout, _ = self.run_main(fake)
+        candidates = json.loads(stdout)["candidates"]
+        self.assertEqual(["https://www.a.fr/1?x=[2]#haut"], [c["url"] for c in candidates])
+        for found in candidates:
+            article = dict(found, language="fr", collectedFrom="GDELT", review={
+                "by": "goulven", "at": "2026-12-22T10:15:00Z", "ref": "GOU-4481/3f0c2a6e-1b2c-4d5e-8f90-a1b2c3d4e5f6"})
+            self.assertIsNone(validate.news_rejection(article))
+
     def test_output_file(self):
         output = self.dir / "candidates.json"
         code, stdout, _ = self.run_main(FakeGdelt(ok(), ok()), "--output", str(output))
@@ -163,7 +210,8 @@ class MainTest(unittest.TestCase):
 
     def test_never_writes_under_brands(self):
         fake = FakeGdelt()
-        for target in (gc.BRANDS_DIR / "candidates.json", gc.BRANDS_DIR, gc.BRANDS_DIR / "sub" / ".." / "x.json"):
+        for target in (gc.BRANDS_DIR / "candidates.json", gc.BRANDS_DIR, gc.BRANDS_DIR / "sub" / ".." / "x.json",
+                       self.dir / "brands" / "candidates.json"):
             with self.subTest(target=target):
                 code, _, stderr = self.run_main(fake, "--output", str(target))
                 self.assertEqual(gc.EXIT_USAGE, code)
@@ -194,9 +242,24 @@ class MainTest(unittest.TestCase):
         self.assertEqual(gc.EXIT_USAGE, code)
         self.assertIn("no newsQuery for ACER", stderr)
 
-    def test_trial_query_needs_one_brand(self):
+    def test_brand_without_company_file_is_an_error_without_call(self):
+        self.write_referential({"canonicalName": "SAMSUNG", "company-id": "samsung", "newsQuery": '"Samsung"'},
+                               {"canonicalName": "BEKO", "company-id": "arcelik", "newsQuery": '"Beko"'})
+        fake = FakeGdelt(ok(gdelt_article("https://a.fr/1", "Samsung")))
+        code, stdout, stderr = self.run_main(fake)
+        self.assertEqual(gc.EXIT_BRAND_FAILED, code)
+        result = json.loads(stdout)
+        self.assertEqual(["SAMSUNG"], [c["brand"] for c in result["candidates"]])
+        self.assertEqual(["BEKO"], [e["brand"] for e in result["errors"]])
+        self.assertIn("no company file brands/arcelik.json", stderr)
+        self.assertEqual(['"Samsung" sourcelang:french sourcecountry:france'], fake.calls[0][1]["query"])
+        self.assertEqual(1, len(fake.calls))
+
+    def test_trial_query_needs_one_brand_of_the_referential(self):
         fake = FakeGdelt(ok())
         self.assertEqual(gc.EXIT_USAGE, self.run_main(fake, "--query", '"Acer"')[0])
+        self.assertEqual(gc.EXIT_USAGE, self.run_main(fake, "--brand", "Acer", "--query", '"Acer"')[0])
+        self.assertEqual([], fake.calls)
         self.assertEqual(gc.EXIT_OK, self.run_main(fake, "--brand", "ACER", "--query", '"Acer"')[0])
         self.assertEqual(['"Acer" sourcelang:french sourcecountry:france'], fake.calls[0][1]["query"])
 

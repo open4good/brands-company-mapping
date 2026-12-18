@@ -11,9 +11,13 @@ and `sourcecountry` are checked again. Only the last 7 days are asked
 Each candidate is `{brand, title, url, domain, seenAt}`: `brand` is the
 canonicalName, `domain` is recomputed from `url` (host without `www.`), `seenAt`
 is GDELT's `seendate` (collection date, not publication) in ISO 8601 UTC.
-`socialimage` and the other GDELT fields are ignored. Articles without an https
-URL or with a title the nudger loader would refuse are left out. Candidates are
-deduplicated per brand by URL and by title.
+`socialimage` and the other GDELT fields are ignored. A candidate is kept only
+when `scripts/validate.py` (rules of the nudger loader) would accept it as is in
+the company file once reviewed: an https URL that java.net.URI parses, a
+plain-text title of 300 characters at most, and a brand whose company has a file
+under `brands/` (a brand without one is reported as an error, without calling
+GDELT). Candidates are deduplicated per brand by URL and by title. `counts` gives,
+per brand, the articles received, kept and dropped by reason.
 
 The script only reads the referential: it prints the candidates on stdout or
 writes them to `--output`, never under `brands/`. A candidate is not an article
@@ -24,8 +28,9 @@ Rate: two calls are at least 10 s apart. A refusal (HTTP 429 or GDELT's
 "Please limit requests" message) is retried after 20 s, then 40 s; at the third
 refusal the script stops, writes the candidates already collected and exits 3.
 
-Exit codes: 0 all brands collected; 1 a brand failed (HTTP error, invalid JSON),
-the others are written; 2 usage error; 3 stopped on GDELT's rate limit.
+Exit codes: 0 all brands collected; 1 a brand failed (HTTP error, invalid JSON,
+no company file), the others are written; 2 usage error; 3 stopped on GDELT's
+rate limit.
 
 Usage:
   python3 scripts/gdelt_candidates.py [--output FILE] [--brand NAME ...]
@@ -33,7 +38,9 @@ Usage:
 No dependency besides the standard library.
 """
 import argparse
+import collections
 import datetime
+import http.client
 import json
 import pathlib
 import sys
@@ -43,7 +50,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from validate import https_host, plain_title  # noqa: E402
+from validate import NEWS_LANGUAGE, NEWS_REVIEWER, NEWS_SOURCE, https_host, news_rejection  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 REFERENTIAL = REPO / "brands-company-mapping.json"
@@ -79,7 +86,7 @@ def fetch(url):
             return response.status, response.read().decode("utf-8", errors="replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError) as e:
         raise BrandFailed(f"network error: {e}") from e
 
 
@@ -108,7 +115,7 @@ class Client:
             self.last_call = self.clock()
             status, body = self.fetch(url)
             if status == 429 or RATE_LIMIT_MESSAGE in body[:200].lower():
-                self.log(f"GDELT rate limit ({refusal + 1}/{MAX_REFUSALS}) for {query!r}")
+                self.log(f"GDELT rate limit (HTTP {status}, refusal {refusal + 1}/{MAX_REFUSALS}) for {query!r}")
                 continue
             if status != 200:
                 raise BrandFailed(f"HTTP {status}: {body[:200].strip()}")
@@ -133,24 +140,38 @@ def seen_at(seendate):
     return parsed.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# The review the weekly checklist adds to a validated candidate. Only its form matters here: news_rejection
+# then judges what the candidate brings (brand, title, url, domain, seenAt) as validate.py will judge the article.
+REVIEW_PLACEHOLDER = {"by": NEWS_REVIEWER, "ref": "GOU-1/00000000-0000-0000-0000-000000000000"}
+
+
+def written_article(found):
+    """The company-file article a candidate becomes once Goulven validated it (review stamped at seenAt)."""
+    return dict(found, language=NEWS_LANGUAGE, collectedFrom=NEWS_SOURCE,
+                review=dict(REVIEW_PLACEHOLDER, at=found["seenAt"]))
+
+
 def candidate(brand, article):
-    """Candidate of a GDELT article, None when it cannot become a press article."""
+    """(candidate, None) of a GDELT article that validate.py would accept as is once reviewed, else
+    (None, reason)."""
     if not isinstance(article, dict):
-        return None
+        return None, "not an object"
     if article.get("language") != "French" or str(article.get("sourcecountry", "")).lower() != "france":
-        return None
-    title = " ".join(str(article.get("title") or "").split())
-    url = article.get("url")
-    domain = https_host(url)
+        return None, "not a French source"
     seen = seen_at(article.get("seendate"))
-    if domain is None or seen is None or not plain_title(title):
-        return None
-    return {"brand": brand, "title": title, "url": url, "domain": domain, "seenAt": seen}
+    if seen is None:
+        return None, "seendate is not a GDELT date"
+    title, url = article.get("title"), article.get("url")
+    found = {"brand": brand, "title": " ".join(title.split()) if isinstance(title, str) else "", "url": url,
+             "domain": https_host(url), "seenAt": seen}
+    reason = news_rejection(written_article(found))
+    return (None, reason) if reason else (found, None)
 
 
 def collect(queries, client):
-    """(candidates, counts, errors, rate_limited) for {brand: newsQuery};
-    counts gives, per collected brand, the articles received and kept."""
+    """(candidates, counts, errors, rate_limited) for {brand: newsQuery}; counts gives, per collected brand,
+    the articles received, kept and dropped by reason ("duplicate", "not a French source" or the rule of
+    validate.py the article breaks)."""
     candidates, counts, errors = [], [], []
     for brand, query in queries.items():
         try:
@@ -162,27 +183,31 @@ def collect(queries, client):
         except RateLimited as e:
             errors.append({"brand": brand, "error": str(e)})
             return candidates, counts, errors, True
-        urls, titles = set(), set()
+        urls, titles, dropped = set(), set(), collections.Counter()
         for article in articles:
-            found = candidate(brand, article)
+            found, reason = candidate(brand, article)
+            if found is not None and (found["url"] in urls or found["title"].casefold() in titles):
+                found, reason = None, "duplicate"
             if found is None:
-                continue
-            title_key = found["title"].casefold()
-            if found["url"] in urls or title_key in titles:
+                dropped[reason] += 1
                 continue
             urls.add(found["url"])
-            titles.add(title_key)
+            titles.add(found["title"].casefold())
             candidates.append(found)
-        counts.append({"brand": brand, "received": len(articles), "kept": len(urls)})
-        client.log(f"{brand}: {len(articles)} article(s) received, {len(urls)} kept")
+        counts.append({"brand": brand, "received": len(articles), "kept": len(urls),
+                       "dropped": dict(sorted(dropped.items()))})
+        client.log(f"{brand}: {len(articles)} article(s) received, {len(urls)} kept, dropped {dict(dropped)}")
     return candidates, counts, errors, False
 
 
 def news_queries(referential, brands=None, query=None):
-    """{canonicalName: newsQuery} of the brands to collect."""
-    queries = {b["canonicalName"]: b["newsQuery"] for b in referential.get("brands", []) if b.get("newsQuery")}
+    """{canonicalName: newsQuery} of the brands to collect; the trial query replaces it for one brand."""
+    known = {b.get("canonicalName"): b for b in referential.get("brands", [])}
     if query is not None:
+        if brands[0] not in known:
+            raise ValueError(f"{brands[0]} is not a canonicalName of the referential")
         return {brands[0]: query}
+    queries = {name: b["newsQuery"] for name, b in known.items() if b.get("newsQuery")}
     if brands:
         missing = [b for b in brands if b not in queries]
         if missing:
@@ -191,9 +216,21 @@ def news_queries(referential, brands=None, query=None):
     return queries
 
 
-def inside_brands_dir(path):
-    resolved = path.resolve()
-    return resolved == BRANDS_DIR or BRANDS_DIR in resolved.parents
+def with_company_file(referential, queries, brands_dir):
+    """(queries of the brands whose company has a file under brands_dir, errors for the others): validate.py
+    refuses an article whose brand's company-id is not the company file, so none of theirs could be written."""
+    company_ids = {path.stem for path in brands_dir.glob("*.json")}
+    company_of = {b.get("canonicalName"): b.get("company-id") for b in referential.get("brands", [])}
+    writable = {brand: query for brand, query in queries.items() if company_of.get(brand) in company_ids}
+    errors = [{"brand": brand, "error": f"no company file brands/{company_of.get(brand)}.json: "
+                                        f"its articles could not be written, GDELT not called"}
+              for brand in queries if brand not in writable]
+    return writable, errors
+
+
+def inside(path, directory):
+    resolved, directory = path.resolve(), directory.resolve()
+    return resolved == directory or directory in resolved.parents
 
 
 def main(argv=None, client=None):
@@ -204,19 +241,25 @@ def main(argv=None, client=None):
     parser.add_argument("--referential", type=pathlib.Path, default=REFERENTIAL, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
 
-    if args.output is not None and inside_brands_dir(args.output):
+    brands_dir = args.referential.parent / "brands"
+    if args.output is not None and any(inside(args.output, d) for d in (BRANDS_DIR, brands_dir)):
         print("error: --output must not be under brands/ (candidates are not reviewed articles)", file=sys.stderr)
         return EXIT_USAGE
     if args.query is not None and (not args.brand or len(args.brand) != 1 or not args.query.strip()):
         print("error: --query needs a non-empty query and exactly one --brand", file=sys.stderr)
         return EXIT_USAGE
     try:
-        queries = news_queries(json.loads(args.referential.read_text(encoding="utf-8")), args.brand, args.query)
+        referential = json.loads(args.referential.read_text(encoding="utf-8"))
+        queries = news_queries(referential, args.brand, args.query)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return EXIT_USAGE
 
-    candidates, counts, errors, rate_limited = collect(queries, client or Client())
+    writable, errors = with_company_file(referential, queries, brands_dir)
+    for error in errors:
+        print(f"{error['brand']}: {error['error']}", file=sys.stderr)
+    candidates, counts, collect_errors, rate_limited = collect(writable, client or Client())
+    errors += collect_errors
     candidates.sort(key=lambda c: c["seenAt"], reverse=True)
     candidates.sort(key=lambda c: c["brand"])
     result = {

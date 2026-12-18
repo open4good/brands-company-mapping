@@ -96,13 +96,16 @@ with every fact carrying its source URL and retrieval date.
   `scripts/gdelt_candidates.py [--output FILE] [--brand NAME]` collects the
   candidates of the last 7 days from French sources (`sourcelang:french` and
   `sourcecountry:france`) for every brand with a `newsQuery`, deduplicated by URL
-  and title, as JSON (`brand`, `title`, `url`, `domain`, `seenAt`). It never
-  writes under `brands/`: a candidate enters a company file only with its
-  `review`. Calls are 10 s apart, a rate-limit refusal is retried after 20 s then
-  40 s, and the third refusal stops the script with exit code 3 (1: a brand
-  failed, 2: usage error). GDELT rate-limits the nudger build host, so the
-  **GDELT candidates** workflow (`workflow_dispatch`) runs it on GitHub and
-  publishes `gdelt-candidates.json` as an artifact:
+  and title, as JSON (`brand`, `title`, `url`, `domain`, `seenAt`). It keeps only
+  the candidates `scripts/validate.py` would accept as is once reviewed, and
+  reports a brand whose company has no file under `brands/` as an error, without
+  calling GDELT; `counts` gives per brand the articles received, kept and dropped
+  by reason. It never writes under `brands/`: a candidate enters a company file
+  only with its `review`. Calls are 10 s apart, a rate-limit refusal is retried
+  after 20 s then 40 s, and the third refusal stops the script with exit code 3
+  (1: a brand failed, 2: usage error). GDELT rate-limits the nudger build host,
+  so the **GDELT candidates** workflow (`workflow_dispatch`) runs it on GitHub
+  and publishes `gdelt-candidates.json` as an artifact:
   `gh run download <run-id> -n gdelt-candidates`.
 - `brands/<id>.json` — one file per company, holding the enriched v3 record.
 - `schema/*.json` — JSON Schema (draft 2020-12) for both files. CI validates
