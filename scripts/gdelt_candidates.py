@@ -30,8 +30,8 @@ refusal the script stops, writes the candidates already collected, lists the
 brands not called in `errors` and exits 3.
 
 Exit codes: 0 all brands collected; 1 a brand failed (HTTP error, invalid JSON,
-no company file), the others are written; 2 usage error; 3 stopped on GDELT's
-rate limit.
+empty answer, no company file), the others are written; 2 usage error; 3 stopped
+on GDELT's rate limit.
 
 Usage:
   python3 scripts/gdelt_candidates.py [--output FILE] [--brand NAME ...]
