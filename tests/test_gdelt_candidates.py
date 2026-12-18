@@ -126,6 +126,32 @@ class CandidateTest(unittest.TestCase):
                 self.assertIsNone(found)
                 self.assertIn(reason, why)
 
+    def test_non_ascii_url_is_written_as_escapes_java_net_uri_reads(self):
+        """Raw accents are kept by java.net.URI; their escaped form passes validate.py and the loader alike
+        (checked with BrandNews.httpsHost on JDK 21, 2026-12-18)."""
+        for url, written in (
+                ("https://www.lalsace.fr/économie/2026/12/15/samsung",
+                 "https://www.lalsace.fr/%C3%A9conomie/2026/12/15/samsung"),
+                ("https://www.example.fr/l’été", "https://www.example.fr/l%E2%80%99%C3%A9t%C3%A9"),
+                ("https://www.example.fr/«samsung»", "https://www.example.fr/%C2%ABsamsung%C2%BB"),
+                ("https://www.example.fr/samsung–lg", "https://www.example.fr/samsung%E2%80%93lg"),
+                ("https://www.example.fr/a?q=électroménager", "https://www.example.fr/a?q=%C3%A9lectrom%C3%A9nager"),
+                ("https://www.example.fr/a#à-lire", "https://www.example.fr/a#%C3%A0-lire"),
+                ("https://www.example.fr/caf%C3%A9-é", "https://www.example.fr/caf%C3%A9-%C3%A9")):
+            with self.subTest(url=url):
+                found, reason = gc.candidate("SAMSUNG", gdelt_article(url, "Titre"))
+                self.assertIsNone(reason)
+                self.assertEqual(written, found["url"])
+                self.assertEqual(url.split("/")[2].removeprefix("www."), found["domain"])
+
+    def test_non_ascii_host_and_lone_surrogate_are_left_out(self):
+        for url in ("https://lémonde.fr/x", "https://www.example.fr/\ud800", "https://www.example.fr/é[1]"):
+            with self.subTest(url=url):
+                self.assertEqual((None, "url is not an absolute https URL"),
+                                 gc.candidate("SAMSUNG", gdelt_article(url, "Titre")))
+        self.assertEqual((None, "title is not UTF-8 text"),
+                         gc.candidate("SAMSUNG", gdelt_article("https://example.fr/a", "Titre \ud800")))
+
     def test_urls_the_loader_cannot_parse_are_left_out(self):
         """URLs https_host used to accept but java.net.URI refuses (CTO review of GOU-4476 part 1)."""
         for url in ("https://example.fr/a%zz", "https://example.fr/50%-de-remise", "https://example.fr/x[1]",
@@ -198,10 +224,12 @@ class MainTest(unittest.TestCase):
 
     def test_candidates_are_writable_as_is_once_reviewed(self):
         fake = FakeGdelt(ok(gdelt_article("https://www.a.fr/1?x=[2]#haut", "Samsung : « 50 % » < 60 %"),
+                            gdelt_article("https://a.fr/économie/l’été", "Accents bruts", "20261214T080000Z"),
                             gdelt_article("https://a.fr/2%zz", "URL refusée par java.net.URI")), ok())
         _, stdout, _ = self.run_main(fake)
         candidates = json.loads(stdout)["candidates"]
-        self.assertEqual(["https://www.a.fr/1?x=[2]#haut"], [c["url"] for c in candidates])
+        self.assertEqual(["https://www.a.fr/1?x=[2]#haut", "https://a.fr/%C3%A9conomie/l%E2%80%99%C3%A9t%C3%A9"],
+                         [c["url"] for c in candidates])
         _, company_validator = validate.validators()
         for found in candidates:
             article = dict(found, language="fr", collectedFrom="GDELT", review={

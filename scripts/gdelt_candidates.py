@@ -152,9 +152,22 @@ def written_article(found):
                 review=dict(REVIEW_PLACEHOLDER, at=found["seenAt"]))
 
 
+def uri(url):
+    """url with each non-ASCII character as its UTF-8 %XX escapes (an IRI written as an URI, RFC 3987 3.1):
+    java.net.URI reads a raw accent in the path, query or fragment, validate.py only its escapes, so the
+    written article passes both. A non-ASCII host becomes escapes that both refuse. A lone surrogate is left
+    as is, so the url is refused."""
+    if not isinstance(url, str):
+        return url
+    try:
+        return "".join(c if c.isascii() else urllib.parse.quote(c, safe="") for c in url)
+    except UnicodeEncodeError:
+        return url
+
+
 def candidate(brand, article):
     """(candidate, None) of a GDELT article that validate.py would accept as is once reviewed, else
-    (None, reason)."""
+    (None, reason). A non-ASCII character of the url is written as escapes (uri)."""
     if not isinstance(article, dict):
         return None, "not an object"
     if article.get("language") != "French" or str(article.get("sourcecountry", "")).lower() != "france":
@@ -162,9 +175,13 @@ def candidate(brand, article):
     seen = seen_at(article.get("seendate"))
     if seen is None:
         return None, "seendate is not a GDELT date"
-    title, url = article.get("title"), article.get("url")
+    title, url = article.get("title"), uri(article.get("url"))
     found = {"brand": brand, "title": " ".join(title.split()) if isinstance(title, str) else "", "url": url,
              "domain": https_host(url), "seenAt": seen}
+    try:
+        found["title"].encode("utf-8")
+    except UnicodeEncodeError:  # a lone surrogate: the candidates file could not be written
+        return None, "title is not UTF-8 text"
     reason = news_rejection(written_article(found))
     return (None, reason) if reason else (found, None)
 
