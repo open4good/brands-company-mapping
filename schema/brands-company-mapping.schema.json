@@ -58,6 +58,12 @@
             "comment": "Fnac Darty Baromètre SAV notes of this commercial brand, one entry per edition × family. Display only, never part of the ImpactScore. scripts/validate.py also checks that the edition is declared in serviceBarometerEditions, that the family belongs to it and that an edition × family pair appears once per brand.",
             "type": "array",
             "items": { "$ref": "#/$defs/serviceBarometerRating" }
+          },
+          "newsQuery": {
+            "comment": "GDELT DOC 2.0 query of the brand, read by the GDELT candidates collector only (press articles, lot 4). The collector appends the French-sources filter itself.",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           }
         }
       }

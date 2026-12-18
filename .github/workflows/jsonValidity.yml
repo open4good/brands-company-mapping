@@ -28,3 +28,6 @@ jobs:
 
       - name: Validate against v3 schema
         run: python3 scripts/validate.py
+
+      - name: Unit tests of the scripts
+        run: python3 -m unittest discover -s tests
