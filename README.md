@@ -86,12 +86,13 @@ with every fact carrying its source URL and retrieval date.
   `scripts/validate.py` applies the rules of the nudger loader: `review.by` is
   `goulven`, `review.ref` is `GOU-<n>/<interaction UUID>` (never a URL),
   `review.at` and `seenAt` are ISO 8601 date-times with offset and
-  `review.at >= seenAt`, `url` is an absolute `https` URL, `domain` is its host
-  lower-cased without `www.`, `title` is plain text of 300 characters at most,
-  `collectedFrom` is `GDELT`, `language` is `fr`, and `brand` is a
-  `canonicalName` whose `company-id` is this file. `seenAt` is GDELT's
-  `seendate` (collection, not publication). Without a valid `review`, an
-  article never enters a company file.
+  `review.at >= seenAt`, `url` is an absolute `https` URL that `java.net.URI`
+  parses (`%` only as an escape pair, no `[` or `]` in the path, one `#` at most,
+  a port of digits only), `domain` is its host lower-cased without `www.`,
+  `title` is plain text of 300 characters at most, `collectedFrom` is `GDELT`,
+  `language` is `fr`, and `brand` is a `canonicalName` whose `company-id` is this
+  file. `seenAt` is GDELT's `seendate` (collection, not publication). Without a
+  valid `review`, an article never enters a company file.
   `scripts/gdelt_candidates.py [--output FILE] [--brand NAME]` collects the
   candidates of the last 7 days from French sources (`sourcelang:french` and
   `sourcecountry:france`) for every brand with a `newsQuery`, deduplicated by URL
