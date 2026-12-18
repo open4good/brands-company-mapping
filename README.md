@@ -71,8 +71,9 @@ with every fact carrying its source URL and retrieval date.
   created. Each edition has its report, e.g. `reports/service-barometer-2026.md`.
 - **Press articles** (display only: never a controversy, never part of the
   ImpactScore). A brand's optional `newsQuery` is its GDELT DOC 2.0 query (an
-  `OR` goes inside parentheses), e.g. `"newsQuery": "\"Samsung\""`. A company
-  file's optional `news` array holds the articles Goulven validated in the weekly
+  `OR` goes inside parentheses), e.g. `"newsQuery": "\"Samsung\""`; the brand's
+  company must have its `brands/<company-id>.json` file. A company file's
+  optional `news` array holds the articles Goulven validated in the weekly
   Paperclip checklist:
 
   ```json
@@ -86,12 +87,33 @@ with every fact carrying its source URL and retrieval date.
   `scripts/validate.py` applies the rules of the nudger loader: `review.by` is
   `goulven`, `review.ref` is `GOU-<n>/<interaction UUID>` (never a URL),
   `review.at` and `seenAt` are ISO 8601 date-times with offset and
-  `review.at >= seenAt`, `url` is an absolute `https` URL, `domain` is its host
-  lower-cased without `www.`, `title` is plain text of 300 characters at most,
-  `collectedFrom` is `GDELT`, `language` is `fr`, and `brand` is a
+  `review.at >= seenAt`, `url` is an absolute `https` URL that `java.net.URI`
+  parses (`%` only as an escape pair, no `[` or `]` in the path, one `#` at most,
+  a port of digits only), without user info, IP address, trailing dot in the
+  host nor non-ASCII character (a non-ASCII host is refused), `domain` is its
+  host lower-cased without `www.`, `title` is plain text of 300 characters at
+  most, `collectedFrom` is `GDELT`, `language` is `fr`, and `brand` is a
   `canonicalName` whose `company-id` is this file. `seenAt` is GDELT's
-  `seendate` (collection, not publication). Without a valid `review`, an
-  article never enters a company file.
+  `seendate` (collection, not publication). Without a valid `review`, an article
+  never enters a company file.
+  `scripts/gdelt_candidates.py [--output FILE] [--brand NAME]` collects the
+  candidates of the last 7 days from French sources (`sourcelang:french` and
+  `sourcecountry:france`) for every brand with a `newsQuery`, deduplicated by URL
+  and title, as JSON (`brand`, `title`, `url`, `domain`, `seenAt`). It writes a
+  non-ASCII character of the URL path, query or fragment as UTF-8 `%XX` escapes
+  (`/économie` becomes `/%C3%A9conomie`, as browsers do), keeps only the
+  candidates `scripts/validate.py` would accept as is once reviewed, and
+  reports a brand whose company has no file under `brands/` as an error, without
+  calling GDELT; `counts` gives per brand the articles received, kept and dropped
+  by reason. It never writes under `brands/`: a candidate enters a company file
+  only with its `review`. Calls are 10 s apart, a rate-limit refusal is retried
+  after 20 s then 40 s, and the third refusal stops the script with exit code 3,
+  the brands not called yet listed in `errors` (1: a brand failed, an empty
+  answer included, GDELT's "no article" being `{}`; 2: usage error). GDELT
+  rate-limits the nudger build host, so the **GDELT candidates** workflow
+  (`workflow_dispatch`) runs it on GitHub and publishes `gdelt-candidates.json`
+  as an artifact:
+  `gh run download <run-id> -n gdelt-candidates`.
 - `brands/<id>.json` — one file per company, holding the enriched v3 record.
 - `schema/*.json` — JSON Schema (draft 2020-12) for both files. CI validates
   every file against them (`scripts/validate.py`), plus the cross-file rules of

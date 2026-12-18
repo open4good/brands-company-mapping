@@ -1,0 +1,59 @@
+name: GDELT candidates
+
+# Collects the weekly press-article candidates of the brands that have a
+# newsQuery (scripts/gdelt_candidates.py) from a GitHub runner, because GDELT
+# rate-limits the nudger build host. Read-only: the candidates are published as
+# an artifact, never committed. Download: gh run download <run-id> -n gdelt-candidates
+# Exit code 1 (a brand failed) or 3 (stopped on GDELT's rate limit) fails the job, and the artifact still
+# holds the candidates collected before; exit 2 (usage error) writes no file, so there is no artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: "canonicalName to collect (empty: every brand with a newsQuery)"
+        required: false
+        default: ""
+      query:
+        description: "Trial GDELT query instead of the newsQuery (needs a brand)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gdelt-candidates
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Collect candidates
+        env:
+          BRAND: ${{ inputs.brand }}
+          QUERY: ${{ inputs.query }}
+        run: |
+          args=(--output gdelt-candidates.json)
+          if [ -n "$BRAND" ]; then args+=(--brand "$BRAND"); fi
+          if [ -n "$QUERY" ]; then args+=(--query "$QUERY"); fi
+          python3 scripts/gdelt_candidates.py "${args[@]}"
+
+      - name: Publish candidates
+        if: ${{ !cancelled() && hashFiles('gdelt-candidates.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: gdelt-candidates
+          path: gdelt-candidates.json
+          retention-days: 30

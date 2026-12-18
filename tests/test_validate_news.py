@@ -110,6 +110,106 @@ class NewsRejectionTest(unittest.TestCase):
         self.assertRejected("https://example.fr", "not an object")
 
 
+class HttpsHostTest(unittest.TestCase):
+    """https_host against the loader's BrandNews.httpsHost (java.net.URI): the Java verdicts below were measured
+    with JDK 21 on 2026-12-18. https_host must never accept an URL the loader refuses."""
+
+    # (url, host the loader reads, None when it refuses the url); \u212a is the Kelvin sign, \u017f the long s.
+    SAME_AS_JAVA = (
+        ("https://www.example.fr/a?b=1", "example.fr"),
+        ("https://EXAMPLE.FR/x", "example.fr"),
+        ("HTTPS://example.fr/x", "example.fr"),
+        ("https://example.fr", "example.fr"),
+        ("https://example.fr?x=1", "example.fr"),
+        ("https://example.fr#", "example.fr"),
+        ("https://example.fr/?#", "example.fr"),
+        ("https://example.fr/x?y#", "example.fr"),
+        ("https://example.fr/a%20b", "example.fr"),
+        ("https://example.fr/a%2Fb", "example.fr"),
+        ("https://example.fr/a/b?c=%e9", "example.fr"),
+        ("https://example.fr/~user/(a)!*'$,;=+&@:x", "example.fr"),
+        ("https://example.fr/@x:y;z", "example.fr"),
+        ("https://example.fr/x?a=b?c", "example.fr"),
+        ("https://example.fr/x?a[]=1", "example.fr"),
+        ("https://example.fr/x#a[1]", "example.fr"),
+        ("https://example.fr/x?a=[b]#[c]", "example.fr"),
+        ("https://example.fr:/x", "example.fr"),
+        ("https://example.fr:443/x", "example.fr"),
+        ("https://example.fr:99999/x", "example.fr"),
+        ("https://www.example.fr:8443/x", "example.fr"),
+        ("https://a.b.c.example.fr/x", "a.b.c.example.fr"),
+        ("https://example.f-r/x", "example.f-r"),
+        ("https://exa--mple.fr/x", "exa--mple.fr"),
+        ("https://localhost/x", "localhost"),
+        ("https://example", "example"),
+        ("https://e/x", "e"),
+        # "%" not followed by two hexadecimal digits
+        ("https://example.fr/a%zz", None),
+        ("https://example.fr/a%2", None),
+        ("https://example.fr/x?q=%", None),
+        ("https://example.fr/x#%G1", None),
+        ("https://ex%41mple.fr/x", None),
+        # "[" or "]" in the path
+        ("https://example.fr/x[1]", None),
+        ("https://example.fr/a]", None),
+        # two "#"
+        ("https://example.fr/x#a#b", None),
+        ("https://example.fr/x?a=1#b#c", None),
+        # port not made of digits, or beyond an int
+        ("https://example.fr:abc/x", None),
+        ("https://example.fr:+80/x", None),
+        ("https://example.fr:80:90/x", None),
+        ("https://example.fr:99999999999/x", None),
+        # no host as java.net.URI reads it
+        ("https://a@b@example.fr/x", None),
+        ("https://example.123/x", None),
+        ("https://1.2.3.400/x", None),
+        ("https://1.2.3/x", None),
+        ("https://ex_ample.fr/x", None),
+        ("https://-example.fr/x", None),
+        ("https://example-.fr/x", None),
+        ("https://\u212aexample.fr/x", None),
+        ("https:///example.fr/x", None),
+        ("https:/example.fr/x", None),
+        ("http\u017f://example.fr/x", None),
+        # character java.net.URI refuses unescaped
+        ("https://example.fr/a b", None),
+        ('https://example.fr/a"b', None),
+        ("https://example.fr/a{b}", None),
+        ("https://example.fr/a\\b", None),
+        ("https://example.fr/a^b", None),
+        ("https://example.fr/a|b", None),
+        ("https://example.fr/a?b=c|d", None),
+        ("https://example.fr/a`b", None),
+        ("https://example.fr/a<b>", None),
+    )
+    # Accepted by java.net.URI, refused here on purpose: forms no press article uses.
+    STRICTER_THAN_JAVA = (
+        "https://user@example.fr/x",
+        "https://1.2.3.4/x",
+        "https://[::1]/x",
+        "https://example.fr./x",
+        "https://example.fr/é",
+        "https://example.fr/\u212a",
+    )
+
+    def test_same_verdict_as_java_net_uri(self):
+        for url, host in self.SAME_AS_JAVA:
+            with self.subTest(url=url):
+                self.assertEqual(host, validate.https_host(url))
+
+    def test_stricter_than_java_net_uri(self):
+        for url in self.STRICTER_THAN_JAVA:
+            with self.subTest(url=url):
+                self.assertIsNone(validate.https_host(url))
+
+    def test_article_with_an_url_the_loader_refuses_is_rejected(self):
+        for url in ("https://example.fr/a%zz", "https://example.fr/x[1]", "https://example.fr/x#a#b",
+                    "https://example.fr:abc/x"):
+            with self.subTest(url=url):
+                self.assertIn("url is not", validate.news_rejection(article(url=url, domain="example.fr")) or "")
+
+
 class ValidateRepositoryTest(unittest.TestCase):
     """The schema and the cross-file rules on a company file."""
 
@@ -150,6 +250,19 @@ class ValidateRepositoryTest(unittest.TestCase):
     def test_schema_refuses_missing_and_unknown_fields(self):
         count, _ = self.errors(self.company_file([article(collectedFrom=None), article(socialimage="https://x.fr/i.jpg")]))
         self.assertGreaterEqual(count, 2)
+
+    def test_news_query_needs_a_company_file(self):
+        referential = {"version": 3, "brands": [
+            {"canonicalName": "SAMSUNG", "company-id": "samsung-electronics-co-ltd", "newsQuery": '"Samsung"'},
+            {"canonicalName": "BEKO", "company-id": "arcelik-as", "newsQuery": '"Beko"'},
+            {"canonicalName": "AEG", "company-id": None, "newsQuery": '"AEG"'},
+            {"canonicalName": "ACER", "company-id": "acer-inc"}]}
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            count = validate.check_news_queries(referential, {"samsung-electronics-co-ltd"})
+        self.assertEqual(2, count)
+        self.assertIn("BEKO/newsQuery: company-id 'arcelik-as' has no brands/arcelik-as.json", stderr.getvalue())
+        self.assertIn("AEG/newsQuery: company-id None", stderr.getvalue())
 
     def test_news_query_is_optional_non_empty_string(self):
         def referential(**brand):
