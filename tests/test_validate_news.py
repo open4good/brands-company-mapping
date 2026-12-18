@@ -251,6 +251,19 @@ class ValidateRepositoryTest(unittest.TestCase):
         count, _ = self.errors(self.company_file([article(collectedFrom=None), article(socialimage="https://x.fr/i.jpg")]))
         self.assertGreaterEqual(count, 2)
 
+    def test_news_query_needs_a_company_file(self):
+        referential = {"version": 3, "brands": [
+            {"canonicalName": "SAMSUNG", "company-id": "samsung-electronics-co-ltd", "newsQuery": '"Samsung"'},
+            {"canonicalName": "BEKO", "company-id": "arcelik-as", "newsQuery": '"Beko"'},
+            {"canonicalName": "AEG", "company-id": None, "newsQuery": '"AEG"'},
+            {"canonicalName": "ACER", "company-id": "acer-inc"}]}
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            count = validate.check_news_queries(referential, {"samsung-electronics-co-ltd"})
+        self.assertEqual(2, count)
+        self.assertIn("BEKO/newsQuery: company-id 'arcelik-as' has no brands/arcelik-as.json", stderr.getvalue())
+        self.assertIn("AEG/newsQuery: company-id None", stderr.getvalue())
+
     def test_news_query_is_optional_non_empty_string(self):
         def referential(**brand):
             return {"version": 3, "brands": [dict({"canonicalName": "SAMSUNG"}, **brand)]}

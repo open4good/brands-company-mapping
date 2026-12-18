@@ -4,9 +4,9 @@ against the v3 JSON schemas, then check the cross-file rules a schema cannot
 express: each `manufacturers[].company-id` exists in brands/, a vertical is
 listed at most once per brand, a company lists each commitment type at most
 once, every manufacturing site country is an assigned ISO 3166-1 alpha-2 code,
-every Baromètre SAV note points to a declared edition and family, and every
+every Baromètre SAV note points to a declared edition and family, every
 press article (`news`) follows the rules of the nudger loader and belongs to a
-brand of its company.
+brand of its company, and a brand with a `newsQuery` has a company file.
 Reports every violation, exits non-zero if any.
 
 Usage: python3 scripts/validate.py
@@ -51,6 +51,19 @@ def check_manufacturers(referential: dict, company_ids: set) -> int:
                     print(f"  {where}: vertical {vertical!r} already has a manufacturer", file=sys.stderr)
                     errors += 1
                 seen.add(vertical)
+    return errors
+
+
+def check_news_queries(referential: dict, company_ids: set) -> int:
+    """A brand with a `newsQuery` has a company file: its articles go there, and the GDELT collector reports
+    a brand without one as an error every week."""
+    errors = 0
+    for brand in referential.get("brands", []):
+        company_id = brand.get("company-id")
+        if brand.get("newsQuery") and company_id not in company_ids:
+            print(f"  brands-company-mapping.json :: {brand.get('canonicalName')}/newsQuery: company-id "
+                  f"{company_id!r} has no brands/{company_id}.json", file=sys.stderr)
+            errors += 1
     return errors
 
 
@@ -170,7 +183,8 @@ NEWS_HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)*[a-z](?:[a-z0-9-]
 # Absolute https URL as java.net.URI parses it (RFC 2396 with the RFC 2732 brackets): "%" only as an escape
 # pair, no "[" or "]" in the path (the query and the fragment accept them), one "#" at most, a port of digits
 # only. Stricter than java.net.URI on forms no press article uses: user info, IP address, trailing dot in the
-# host, port of more than 5 digits, non-ASCII character.
+# host, port of more than 5 digits, non-ASCII character (the GDELT collector writes one of the path, query or
+# fragment as UTF-8 %XX escapes; a non-ASCII host stays refused).
 _URL_ESCAPE = r"%[0-9A-Fa-f]{2}"
 _URL_UNRESERVED = r"A-Za-z0-9\-_.!~*'()"
 NEWS_URL = re.compile(
@@ -297,6 +311,7 @@ def main() -> int:
         company_ids.add(path.stem)
     companies = len(company_ids)
     total += check_manufacturers(referential, company_ids)
+    total += check_news_queries(referential, company_ids)
     total += check_service_barometer(referential)
 
     if total:
