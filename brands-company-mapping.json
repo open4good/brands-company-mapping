@@ -883,6 +883,31 @@
       "canonicalName": "WHIRLPOOL",
       "normalizedName": "WHIRLPOOL",
       "company-id": "whirlpool-corp",
+      "manufacturers": [
+        {
+          "categories": [
+            "oven",
+            "dishwasher",
+            "washing-machine",
+            "refrigerator",
+            "freezer",
+            "air-conditioner"
+          ],
+          "company-id": "arcelik-as",
+          "sources": [
+            {
+              "url": "https://www.sec.gov/Archives/edgar/data/106640/000010664026000009/whr-20251231.htm",
+              "label": "Whirlpool 10-K FY2025, p. 10: \"we agreed to a multi-year licensing of the Whirlpool brand to Beko Europe for sales in Europe\"; p. 17: Whirlpool retains a 25% interest in Beko Europe",
+              "retrievedAt": "2026-12-18"
+            },
+            {
+              "url": "https://www.whirlpool.fr/pages/mentions-legales",
+              "label": "whirlpool.fr is published by European Appliances France SAS; footer: \"La marque Whirlpool est utilisée dans le cadre d'une licence consentie par Whirlpool Properties, Inc.\"",
+              "retrievedAt": "2026-12-18"
+            }
+          ]
+        }
+      ],
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
