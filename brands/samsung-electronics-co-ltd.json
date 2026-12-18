@@ -6,7 +6,169 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "HU",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 17 et 20 : SEH (Hongrie), fabrication de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "SK",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 55 : SESK (Slovaquie), fabrication de TV et moniteurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "VN",
+      "city": "Hô Chi Minh-Ville",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 17 et 58 : SEHC (Vietnam), TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/Samsung_Electronics_Sustainability_Report_2026_ENG.pdf",
+          "label": "Samsung Electronics, rapport de durabilité 2026, p. 13 : site de Hô Chi Minh-Ville",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "MX",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 20 : principaux sites de production de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv",
+        "smartphones"
+      ],
+      "country": "BR",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 17 et 20 : sites de production de TV et de smartphones au Brésil",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "smartphones"
+      ],
+      "country": "VN",
+      "city": "Thai Nguyen",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 17 et 58 : SEVT (Thai Nguyen), smartphones",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "smartphones"
+      ],
+      "country": "KR",
+      "city": "Gumi",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 20 : production de smartphones en Corée (Gumi)",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "smartphones"
+      ],
+      "country": "IN",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 17 et 20 : production de smartphones en Inde (SIEL)",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "PL",
+      "city": "Wronki",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://news.samsung.com/pl/30-lat-samsung-w-polsce-rok-2010-poczatek-inspirujacych-historii-ktore-trwaja-do-dzis",
+          "label": "Samsung Newsroom Polska, « 30 lat Samsung w Polsce : Rok 2010 », 10/11/2026 : ligne de réfrigérateurs de Wronki",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_Half_Interim_Report.pdf",
+          "label": "Samsung Electronics, rapport semestriel 2026, p. 55 : SEPM (Pologne), électroménager",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "commitments": [

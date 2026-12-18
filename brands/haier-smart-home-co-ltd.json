@@ -24,7 +24,148 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "IT",
+      "city": "Brugherio",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2026/09/Haier-Europe-2025-Sustainability-Report.pdf",
+          "label": "Haier Europe, rapport de durabilité 2025, p. 83 : Brugherio, lave-linge",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2025/08/Haier-Europe-Sustainability-Report-2024.pdf",
+          "label": "Haier Europe, rapport de durabilité 2024, p. 49 : usine de lave-linge de Brugherio",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "CN",
+      "city": "Jiangmen",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2025/08/Haier-Europe-Sustainability-Report-2024.pdf",
+          "label": "Haier Europe, rapport de durabilité 2024, p. 49 : Jingling (Jiangmen), lave-linge",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2026/09/Haier-Europe-2025-Sustainability-Report.pdf",
+          "label": "Haier Europe, rapport de durabilité 2025, p. 83 : Jinling, lave-linge",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "dishwasher",
+        "oven"
+      ],
+      "country": "TR",
+      "city": "Eskişehir",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2025/08/Haier-Europe-Sustainability-Report-2024.pdf",
+          "label": "Haier Europe, rapport de durabilité 2024, p. 49 : parc d'Eskişehir, lave-vaisselle, fours et cuisinières",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2026/09/Haier-Europe-2025-Sustainability-Report.pdf",
+          "label": "Haier Europe, rapport de durabilité 2025, p. 83 : Eskişehir, lave-vaisselle et cuisson",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.haier.com/global/about-haier/global/?to=1",
+          "label": "Haier, page « Global », Europe : Eskişehir, fours, cuisinières, lave-vaisselle",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "IT",
+      "city": "Borso del Grappa",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2025/08/Haier-Europe-Sustainability-Report-2024.pdf",
+          "label": "Haier Europe, rapport de durabilité 2024, p. 49 : usine ELBA, fours",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.haier.com/global/about-haier/global/?to=1",
+          "label": "Haier, page « Global », Europe : Borso del Grappa, cuisinières et fours",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "RO",
+      "city": "Ploiești",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2025/08/Haier-Europe-Sustainability-Report-2024.pdf",
+          "label": "Haier Europe, rapport de durabilité 2024, p. 49 : Haier Tech, réfrigérateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://corporate.haier-europe.com/wp-content/uploads/2026/09/Haier-Europe-2025-Sustainability-Report.pdf",
+          "label": "Haier Europe, rapport de durabilité 2025, p. 83 : Ploiești, produits de froid",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "TH",
+      "city": "Chonburi",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.haier.com/global/about-haier/global/?to=1",
+          "label": "Haier, page « Global », Asie du Sud-Est : Chonburi, climatiseurs, commandes pour l'Europe",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": {

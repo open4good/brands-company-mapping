@@ -6,7 +6,34 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "dishwasher",
+        "washing-machine",
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "IT",
+      "city": "Bonferraro di Sorgà",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.smeg.com/binaries/content/assets/smeg/sustainability-report/smeg_sustainability_report_2025_en.pdf",
+          "label": "Smeg, rapport de durabilité 2025, p. 16 : Bonferraro, lavage, cuisson et froid",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.bonferraro.it/",
+          "label": "Bonferraro S.p.A. (groupe Smeg), site officiel, « Azienda » : lave-vaisselle et lave-linge",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": null

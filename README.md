@@ -74,6 +74,10 @@ with every fact carrying its source URL and retrieval date.
   every file against them (`scripts/validate.py`), plus the cross-file rules of
   `manufacturers` and of the Baromètre SAV.
 - `scripts/migrate_v2_to_v3.py` — one-shot v2 → v3 migration (already applied).
+- `scripts/manufacturing_coverage.py` — share of brand × vertical pairs for which
+  the brand page displays at least one manufacturing site, by confidence, from a
+  dated snapshot of `GET /brands/{slug}` (`--fetch` writes it under
+  `reports/data/`). Report of lot 3: `reports/manufacturing-sites-lot3-d1.md`.
 
 ## Company schema (v3)
 
@@ -122,7 +126,16 @@ Key rules enforced by the schema:
   resolved at enrichment time; the runtime never geocodes.
 - **Each site may carry a `confidence`**: `group_factory` (a factory of the group
   for this category), `merchant_declared_country` (only the country declared by
-  the merchant is known) or `unknown` (the default when absent).
+  the merchant is known) or `unknown` (the default when absent). A
+  `merchant_declared_country` site has no `city`, `lat` or `lon`.
+- **A site `country` is an ISO 3166-1 alpha-2 code** (`scripts/validate.py` checks
+  that the code is assigned), and its `categories` are known vertical ids.
+- **Every site source names its licence**: `url`, `label`, `license` and
+  `retrievedAt` (`YYYY-MM-DD`) are mandatory, `licenseUrl` is optional, e.g.
+  `"license": "Données publiées par la société"` for a company report or
+  `"license": "CC0-1.0"` for Wikidata. Any other source may carry `license` and
+  `licenseUrl` too. Nudger displays a site only when one of its sources has an
+  `url` and a `license`, and never displays a site of `unknown` confidence.
 - **`commitments` are sourced public commitments**, shown as yes / no badges:
   `type` is `sbti_validated` (SBTi Target Dashboard), `cdp_score` (CDP public
   scores or a score published by the company), `csrd_report` (sustainability

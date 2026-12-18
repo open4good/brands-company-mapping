@@ -63,26 +63,44 @@
         "properties": {
           "url": { "type": "string", "format": "uri" },
           "label": { "type": "string" },
-          "retrievedAt": { "type": "string" }
+          "retrievedAt": { "type": "string" },
+          "license": { "type": "string", "minLength": 1 },
+          "licenseUrl": { "type": "string", "format": "uri", "pattern": "^https?://" }
+        }
+      }
+    },
+    "siteSources": {
+      "comment": "Sources of a manufacturing site: each one names its licence, the minimum for a fact displayed with its source (services/brand drops a site without a licensed source).",
+      "allOf": [{ "$ref": "#/$defs/sources" }],
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["url", "label", "license", "retrievedAt"],
+        "properties": {
+          "url": { "pattern": "^https?://" },
+          "label": { "minLength": 1 },
+          "retrievedAt": { "$ref": "#/$defs/isoDate" }
         }
       }
     },
     "manufacturingSite": {
       "type": "object",
-      "comment": "At least one source is mandatory: every fact must be auditable. Coordinates are optional (site known only at country level) but go together: the runtime never geocodes.",
+      "comment": "At least one source is mandatory, each with its licence: every fact must be auditable. Coordinates are optional (site known only at country level) but go together: the runtime never geocodes. A merchant_declared_country site is known at country level only: no city, no coordinates.",
       "required": ["country", "type", "sources"],
       "dependentRequired": { "lat": ["lon"], "lon": ["lat"] },
       "additionalProperties": false,
+      "if": { "required": ["confidence"], "properties": { "confidence": { "const": "merchant_declared_country" } } },
+      "then": { "properties": { "city": { "type": "null" }, "lat": { "type": "null" }, "lon": { "type": "null" } } },
       "properties": {
-        "categories": { "type": "array", "items": { "type": "string" } },
-        "country": { "type": "string", "minLength": 1 },
+        "categories": { "type": "array", "uniqueItems": true, "items": { "$ref": "brands-company-mapping.schema.json#/$defs/verticalId" } },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$", "comment": "ISO 3166-1 alpha-2; scripts/validate.py checks the code is assigned." },
         "city": { "type": ["string", "null"] },
         "lat": { "type": ["number", "null"] },
         "lon": { "type": ["number", "null"] },
         "type": { "enum": ["factory", "assembly", "hq"] },
         "confidence": { "enum": ["group_factory", "merchant_declared_country", "unknown"] },
         "operator": { "type": ["string", "null"] },
-        "sources": { "$ref": "#/$defs/sources", "minItems": 1 }
+        "sources": { "$ref": "#/$defs/siteSources" }
       }
     },
     "companyScore": {

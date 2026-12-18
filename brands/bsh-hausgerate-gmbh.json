@@ -33,7 +33,162 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "dishwasher"
+      ],
+      "country": "DE",
+      "city": "Dillingen an der Donau",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media3.bsh-group.com/Documents/25453741_202409_BSH_Standortflyer_Dillingen_D_FINAL.pdf",
+          "label": "BSH, plaquette du site de Dillingen, 09/2024, p. 2 : lave-vaisselle",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "DE",
+      "city": "Giengen",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.bsh-group.com/media3/Documents/25453744_202409_BSH_Standortflyer_Giengen_D_FINAL.pdf",
+          "label": "BSH, plaquette du site de Giengen, 09/2024, p. 2 : réfrigérateurs et congélateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "DE",
+      "city": "Traunreut",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media3.bsh-group.com/Documents/25453747_202409_BSH_Standortflyer_Traunreut_D_FINAL.pdf",
+          "label": "BSH, plaquette du site de Traunreut, 09/2024, p. 2 : cuisinières et fours",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine",
+        "dishwasher"
+      ],
+      "country": "PL",
+      "city": "Łódź",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.siemens-home.bsh-group.com/pl/wyprodukowano-w-polsce",
+          "label": "Siemens Home (BSH), « Wyprodukowano w Polsce », FAQ 2 : lave-linge et lave-vaisselle à Łódź",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven",
+        "refrigerator"
+      ],
+      "country": "PL",
+      "city": "Wrocław",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.siemens-home.bsh-group.com/pl/wyprodukowano-w-polsce",
+          "label": "Siemens Home (BSH), « Wyprodukowano w Polsce », FAQ 2 : fours et réfrigérateurs à Wrocław",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://media3.bsh-group.com/Documents/23189239_IP_BSH_inwestuje_w_rozwoj_fabryki_lodowek_i_uruchamia_produkcje_nowych_modeli_urzadzen.pdf",
+          "label": "BSH Pologne, communiqué du 13/09/2023, p. 1 : réfrigérateurs et fours Bosch et Siemens à Wrocław",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "ES",
+      "city": "Saragosse (Montañana)",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media3.bsh-group.com/Documents/28987638_Informe_no_financiero_BSH_Electrodomesticos_Espana_2025.pdf",
+          "label": "BSH Electrodomésticos España, rapport extra-financier 2025, p. 8 et 28 : fours encastrables à Montañana",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "ES",
+      "city": "Saragosse (La Cartuja)",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media3.bsh-group.com/Documents/28987638_Informe_no_financiero_BSH_Electrodomesticos_Espana_2025.pdf",
+          "label": "BSH Electrodomésticos España, rapport extra-financier 2025, p. 8 et 29 : lave-linge à La Cartuja",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine",
+        "dishwasher",
+        "oven",
+        "refrigerator"
+      ],
+      "country": "TR",
+      "city": "Çerkezköy",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media3.bsh-group.com/Documents/25200820_BEKRA_Kamu_Bilgilendirmesi_Metni_Rev01.pdf",
+          "label": "BSH Ev Aletleri, note d'information du public (BEKRA) Rev01, p. 1, section 3 : lave-linge, lave-vaisselle, fours, réfrigérateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://media3.bsh-group.com/Documents/28776148_BSH_31_12_2025_Faaliyet_Raporu_TR-imzasiz-web.pdf",
+          "label": "BSH Ev Aletleri, rapport d'activité 2025, p. 6 : site en activité",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [
     {
