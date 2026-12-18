@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-18",
   "serviceBarometerEditions": [
     {
       "edition": "2026",
@@ -18,14 +18,30 @@
           "label": "TV LED",
           "verticalIds": [
             "tv"
-          ]
+          ],
+          "routing": {
+            "attribute": "DISPLAY_TECHNOLOGY",
+            "values": [
+              "LED",
+              "QLED",
+              "LCD",
+              "QNED",
+              "MINI LED"
+            ]
+          }
         },
         {
           "family": "tv-oled",
           "label": "TV OLED",
           "verticalIds": [
             "tv"
-          ]
+          ],
+          "routing": {
+            "attribute": "DISPLAY_TECHNOLOGY",
+            "values": [
+              "OLED"
+            ]
+          }
         },
         {
           "family": "lave-linge-hublot",
@@ -39,7 +55,13 @@
           "label": "LAVE LINGE OUVERTURE DESSUS",
           "verticalIds": [
             "washing-machine"
-          ]
+          ],
+          "routing": {
+            "attribute": "LOADING_TYPE",
+            "values": [
+              "TOP"
+            ]
+          }
         },
         {
           "family": "lave-linge-sechant",
@@ -60,7 +82,14 @@
           "label": "REFRIGERATEUR AMERICAIN",
           "verticalIds": [
             "refrigerator"
-          ]
+          ],
+          "routing": {
+            "attribute": "REFRIGERATOR_TYPE",
+            "values": [
+              "STYLE AMÉRICAIN",
+              "CÔTE-À-CÔTE"
+            ]
+          }
         },
         {
           "family": "refrigerateur-armoire",
@@ -74,28 +103,52 @@
           "label": "REFRIGERATEUR CONGELATEUR EN BAS",
           "verticalIds": [
             "refrigerator"
-          ]
+          ],
+          "routing": {
+            "attribute": "REFRIGERATOR_TYPE",
+            "values": [
+              "CONGÉLATEUR BAS"
+            ]
+          }
         },
         {
           "family": "refrigerateur-congelateur-en-haut",
           "label": "REFRIGERATEUR CONGELATEUR EN HAUT",
           "verticalIds": [
             "refrigerator"
-          ]
+          ],
+          "routing": {
+            "attribute": "REFRIGERATOR_TYPE",
+            "values": [
+              "CONGÉLATEUR HAUT"
+            ]
+          }
         },
         {
           "family": "refrigerateur-sous-plan",
           "label": "REFRIGERATEUR SOUS PLAN",
           "verticalIds": [
             "refrigerator"
-          ]
+          ],
+          "routing": {
+            "attribute": "REFRIGERATOR_TYPE",
+            "values": [
+              "TABLE TOP"
+            ]
+          }
         },
         {
           "family": "refrigerateur-multi-portes",
           "label": "RÉFRIGÉRATEUR MULTI-PORTES",
           "verticalIds": [
             "refrigerator"
-          ]
+          ],
+          "routing": {
+            "attribute": "REFRIGERATOR_TYPE",
+            "values": [
+              "PORTE FRANÇAISE"
+            ]
+          }
         },
         {
           "family": "congelateur-armoire",
@@ -116,7 +169,13 @@
           "label": "FOUR ENCASTRABLE",
           "verticalIds": [
             "oven"
-          ]
+          ],
+          "routing": {
+            "attribute": "OVEN_INSTALLATION_TYPE",
+            "values": [
+              "ENCASTRABLE"
+            ]
+          }
         },
         {
           "family": "cuisiniere-induction",

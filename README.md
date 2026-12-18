@@ -57,10 +57,15 @@ with every fact carrying its source URL and retrieval date.
   the i18n key `brands.barometer.families.<id>`); `label` keeps the barometer's
   exact wording. `publisherBrands` lists the publisher's own brands by
   `canonicalName`. An optional `routing` (`attribute`, `values`) splits a
-  vertical between families; without it, a family covers its vertical only when
-  it is the single family of that vertical in the edition.
+  vertical between families: `attribute` is an open4goods attribute key and
+  `values` its exact indexed values (`attributes.indexed.<key>.value`, accents
+  kept) that belong to the family. Without it, a family covers its vertical
+  only when it is the single family of that vertical in the edition; a product
+  whose value is missing or routed to no family gets no note. Each routing cites
+  its production measure in the edition's report.
   `scripts/validate.py` checks that each note points to a declared edition and
-  to a family of it, once per brand. A new edition is declared by hand, then
+  to a family of it, once per brand, and that the families of a vertical route
+  on one attribute with values given to one family only. A new edition is declared by hand, then
   `scripts/import_service_barometer.py <edition> <file.csv>` writes the notes
   from the hand-entered CSV; brands absent from the referential are printed, not
   created. Each edition has its report, e.g. `reports/service-barometer-2026.md`.
