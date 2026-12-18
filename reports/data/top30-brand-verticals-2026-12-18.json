@@ -1,0 +1,784 @@
+{
+  "source": "https://beta.nudger.fr/api/brands/{slug}?domainLanguage=fr",
+  "retrievedAt": "2026-12-18",
+  "brands": [
+    {
+      "rank": 1,
+      "brand": "SAMSUNG",
+      "slug": "samsung",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 588
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 41
+        },
+        {
+          "verticalId": "smartphones",
+          "productCount": 614
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 20
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 133
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 149
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 1
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 6
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "brand": "LG",
+      "slug": "lg",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 429
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 10
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 13
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 134
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 134
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 1
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 6
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "brand": "BOSCH",
+      "slug": "bosch",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 79
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 176
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 104
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 157
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 3
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 35
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "brand": "ELECTROLUX",
+      "slug": "electrolux",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 174
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 102
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 240
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 79
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 3
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 7
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "brand": "HISENSE",
+      "slug": "hisense",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 168
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 37
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 31
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 73
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 140
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 3
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 5
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 20
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "brand": "BEKO",
+      "slug": "beko",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 83
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 112
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 82
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 129
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 3
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 39
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "brand": "CANDY",
+      "slug": "candy",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 79
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 69
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 210
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 102
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 16
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 14
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "brand": "WHIRLPOOL",
+      "slug": "whirlpool",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 86
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 93
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 123
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 95
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 1
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 29
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "brand": "SMEG",
+      "slug": "smeg",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 183
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 36
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 12
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 212
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 4
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 10
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "brand": "APPLE",
+      "slug": "apple",
+      "verticals": [
+        {
+          "verticalId": "smartphones",
+          "productCount": 514
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "brand": "TCL",
+      "slug": "tcl",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 226
+        },
+        {
+          "verticalId": "smartphones",
+          "productCount": 14
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 18
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 33
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 1
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 2
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "brand": "HAIER",
+      "slug": "haier",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 29
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 22
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 19
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 79
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 120
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 19
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 3
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 30
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "brand": "FALCON",
+      "slug": "falcon",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 400
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "brand": "BLACKVIEW",
+      "slug": "blackview",
+      "verticals": [
+        {
+          "verticalId": "smartphones",
+          "productCount": 250
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "brand": "SIEMENS",
+      "slug": "siemens",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 23
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 56
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 23
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 75
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 2
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 16
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "brand": "PHILIPS",
+      "slug": "philips",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 189
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "brand": "INDESIT",
+      "slug": "indesit",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 31
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 32
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 77
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 46
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 1
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 15
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "brand": "THOMSON",
+      "slug": "thomson",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 23
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 5
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 16
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 19
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 24
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 5
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 6
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "brand": "LIEBHERR",
+      "slug": "liebherr",
+      "verticals": [
+        {
+          "verticalId": "refrigerator",
+          "productCount": 152
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 23
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 31
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "brand": "CONTINENTAL EDISON",
+      "slug": "continental-edison",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 10
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 37
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 16
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 24
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 35
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 5
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "brand": "BRANDT",
+      "slug": "brandt",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 10
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 22
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 23
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 28
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 12
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "brand": "MIELE",
+      "slug": "miele",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 18
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 36
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 12
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 32
+        },
+        {
+          "verticalId": "wine-cooler",
+          "productCount": 8
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 6
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "brand": "HOTPOINT",
+      "slug": "hotpoint",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 1
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 9
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 7
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 1
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "brand": "SCHNEIDER",
+      "slug": "schneider",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 19
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 1
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 1
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 8
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 1
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "brand": "PANASONIC",
+      "slug": "panasonic",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 46
+        },
+        {
+          "verticalId": "air-conditioner",
+          "productCount": 1
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "brand": "PROLINE",
+      "slug": "proline",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 10
+        },
+        {
+          "verticalId": "oven",
+          "productCount": 16
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 7
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 6
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 23
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 7
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "brand": "FRIGELUX",
+      "slug": "frigelux",
+      "verticals": [
+        {
+          "verticalId": "refrigerator",
+          "productCount": 86
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 22
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "brand": "GORENJE",
+      "slug": "gorenje",
+      "verticals": [
+        {
+          "verticalId": "oven",
+          "productCount": 25
+        },
+        {
+          "verticalId": "dishwasher",
+          "productCount": 6
+        },
+        {
+          "verticalId": "washing-machine",
+          "productCount": 13
+        },
+        {
+          "verticalId": "refrigerator",
+          "productCount": 22
+        },
+        {
+          "verticalId": "freezer",
+          "productCount": 9
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "brand": "SONY",
+      "slug": "sony",
+      "verticals": [
+        {
+          "verticalId": "tv",
+          "productCount": 38
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "brand": "OUKITEL",
+      "slug": "oukitel",
+      "verticals": [
+        {
+          "verticalId": "smartphones",
+          "productCount": 563
+        }
+      ]
+    }
+  ]
+}

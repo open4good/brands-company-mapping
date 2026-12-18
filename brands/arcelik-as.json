@@ -21,7 +21,319 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "TR",
+      "city": "Eskişehir",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33 : Eskişehir Refrigerator Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "TR",
+      "city": "Manisa",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33 : Manisa Refrigerator Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "RO",
+      "city": "Găești",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Gaeşti Arctic Refrigerator Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "IT",
+      "city": "Cassinetta di Biandronno",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Beko Europe Cassinetta Refrigerator Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.bekoeurope.com/en/press-room/press-releases/master-agreement-signed-on-the-industrial-transformation-plan/",
+          "label": "Beko Europe, communiqué du 14/04/2025 : Cassinetta, froid et cuisson encastrables",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator",
+        "freezer",
+        "oven"
+      ],
+      "country": "EG",
+      "city": "10th of Ramadan City",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32, 57 et 117 : Beko Egypt, cuisson et réfrigérateurs, congélateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "TR",
+      "city": "Bolu",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33 et 108 : Bolu Cooking Appliances Plant, fours",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "IT",
+      "city": "Cassinetta di Biandronno",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Beko Europe Cassinetta Cooking Appliances Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.bekoeurope.com/en/press-room/press-releases/master-agreement-signed-on-the-industrial-transformation-plan/",
+          "label": "Beko Europe, communiqué du 14/04/2025 : Cassinetta, fours encastrables",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "dishwasher"
+      ],
+      "country": "TR",
+      "city": "Ankara",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33 : Ankara Dishwasher Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "dishwasher"
+      ],
+      "country": "PL",
+      "city": "Radomsko",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Beko Europe Radomsko Dishwasher Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "PL",
+      "city": "Radomsko",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Beko Europe Radomsko Washing Machine Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "TR",
+      "city": "Manisa",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33 : Manisa Washing Machine Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "RO",
+      "city": "Ulmi",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Ulmi Arctic Washing Machine Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "SK",
+      "city": "Poprad",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33 : Beko Europe Poprad Washing Machine Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "IT",
+      "city": "Comunanza",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Beko Europe Comunanza Washing Machine Plant",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.bekoeurope.com/en/press-room/press-releases/master-agreement-signed-on-the-industrial-transformation-plan/",
+          "label": "Beko Europe, communiqué du 14/04/2025 : Comunanza, lavantes-séchantes",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "TR",
+      "city": "Gebze",
+      "type": "factory",
+      "confidence": "group_factory",
+      "operator": "Arçelik-LG Klima Sanayi ve Ticaret A.Ş.",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 33, 98 et 372 : coentreprise Arçelik-LG de Gebze, climatiseurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "BD",
+      "city": "Dhaka",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Singer Bangladesh, usine TV, climatiseurs et lave-linge",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "PK",
+      "city": "Karachi",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.arcelikglobal.com/media/pxrd2uyr/arcelik-fr25-eng.pdf",
+          "label": "Arçelik, rapport annuel 2025, p. 32 : Karachi DPL2, climatiseurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {
     "spglobal": {
       "value": 86,

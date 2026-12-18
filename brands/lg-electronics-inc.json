@@ -6,7 +6,261 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "PL",
+      "city": "Mława",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 (Mlawa, TV) et p. 136 (sites)",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-to-further-diversify-tv-production-for-a-more-efficient-global-footprint/",
+          "label": "LG Newsroom, production de TV, 20/05/2020 : l'Europe servie par Mława",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "ID",
+      "city": "Cibitung",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 (Cibitung, TV) et p. 136",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.lg.com/global/newsroom/lg-story/beyond-news/lg-ceo-visits-the-key-production-sites-across-asia/",
+          "label": "LG Newsroom, sites de production en Asie, 13/04/2023 : Cibitung, base de production de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "MX",
+      "city": "Reynosa",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-to-further-diversify-tv-production-for-a-more-efficient-global-footprint/",
+          "label": "LG Newsroom, production de TV, 20/05/2020 : Reynosa et Mexicali pour l'Amérique du Nord",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 136 : LGERS (Reynosa) en activité",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000748",
+          "label": "LG Electronics, rapport trimestriel T3 2026 (DART), II.3 : TV produites au Mexique",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "KR",
+      "city": "Gumi",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/global/newsroom/news/media-entertainment-solution/lg-to-further-diversify-tv-production-for-a-more-efficient-global-footprint/",
+          "label": "LG Newsroom, production de TV, 20/05/2020 : Gumi, TV haut de gamme",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000748",
+          "label": "LG Electronics, rapport trimestriel T3 2026 (DART), II.3 : TV produites en Corée, site de Gumi",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "KR",
+      "city": "Changwon",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/global/newsroom/b2b/product-and-solutions/lg-acclerates-smart-factory-solutions-business-integrating-ai-with-66-year-manufacturing-expertise/",
+          "label": "LG Newsroom, « LG Accelerates Smart Factory Solutions Business », 18/07/2024 : ligne de réfrigérateurs de Changwon",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 136 : Changwon en activité",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "CN",
+      "city": "Taizhou",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 (Taizhou, réfrigérateurs) et p. 136",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "IN",
+      "city": "Noida",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 (Noida, réfrigérateurs) et p. 136",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "refrigerator"
+      ],
+      "country": "ID",
+      "city": "Tangerang",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/global/newsroom/lg-story/beyond-news/lg-ceo-visits-the-key-production-sites-across-asia/",
+          "label": "LG Newsroom, sites de production en Asie, 13/04/2023 : Tangerang, réfrigérateurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 136 : LGEIN_T en activité",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "CN",
+      "city": "Nanjing",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 et 136 : Nanjing (Washing Machine)",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "VN",
+      "city": "Hai Phong",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 (Hai Phong, lave-linge) et p. 136",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine",
+        "air-conditioner"
+      ],
+      "country": "TH",
+      "city": "Rayong",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/global/newsroom/esg/esg-achievements/solar-plays-pivotal-role-on-lg-s-road-to-zero-carbon/",
+          "label": "LG Newsroom, « Solar Plays Pivotal Role on LG's Road to Zero Carbon », 15/11/2021 : Rayong, lave-linge et climatiseurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000748",
+          "label": "LG Electronics, rapport trimestriel T3 2026 (DART), II.3 : lave-linge et climatiseurs en Thaïlande, site de Rayong",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "CN",
+      "city": "Tianjin",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.lg.com/content/dam/lge/global/sustainability/pdf/2025-2026_LGE_Sustainability_Report_EN.pdf",
+          "label": "LG Electronics, rapport de durabilité 2025-2026, p. 114 (Tianjin, climatiseurs) et p. 136",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "commitments": [

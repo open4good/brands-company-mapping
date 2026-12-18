@@ -6,7 +6,131 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "PL",
+      "city": "Żyrardów",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+          "label": "TCL Electronics, rapport annuel 2025, p. 144 : TCL Operations Polska, fabrication de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.tcl.com/au/en/blog/tcl-opens-an-artificial-intelligence-rd-centre-in-poland",
+          "label": "TCL, « TCL opens an AI R&D centre in Poland », 09/2018 : usine de Żyrardów",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "CN",
+      "city": "Huizhou",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+          "label": "TCL Electronics, rapport annuel 2025, p. 144 : TCL King (Huizhou), fabrication de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/esr.pdf",
+          "label": "TCL Electronics, rapport ESG 2025, p. 48 : usine TCL King (Huizhou)",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "VN",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+          "label": "TCL Electronics, rapport annuel 2025, p. 143 : TCL Smart Device (Vietnam), fabrication de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "MX",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+          "label": "TCL Electronics, rapport annuel 2025, p. 143 et 31 : Manufacturas Avanzadas (Mexique), fabrication de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "BR",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+          "label": "TCL Electronics, rapport annuel 2025, p. 145 : TCL SEMP (Brésil), fabrication de TV",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/esr.pdf",
+          "label": "TCL Electronics, rapport ESG 2025, p. 46 : usine brésilienne",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "smartphones"
+      ],
+      "country": "CN",
+      "city": "Huizhou",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+          "label": "TCL Electronics, rapport annuel 2025, p. 145 : Huizhou TCL Mobile Communication, appareils mobiles",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/esr.pdf",
+          "label": "TCL Electronics, rapport ESG 2025, p. 25 : usine de téléphones de Huizhou",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": null

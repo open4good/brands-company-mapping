@@ -18,7 +18,61 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "RS",
+      "city": "Valjevo",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://hisense-europe.com/news/hisense-europe-opens-new-third-factory-in-valjevo?lang=en",
+          "label": "Hisense Europe, actualité du 13/09/2023 : usine Valjevo 3, réfrigérateurs Hisense, Gorenje, Asko",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://hisense-europe.com/news/hisense-is-building-a-new-factory-in-valjevo",
+          "label": "Hisense Europe, actualité de 07/2022 : réfrigérateurs et congélateurs produits à Valjevo",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://hisense-europe.com/about-us",
+          "label": "Hisense Europe, « About us » : centre de production de Valjevo",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "CZ",
+      "city": "Hlubočky (Mariánské Údolí)",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.mora.cz/ze-zavodu/",
+          "label": "Mora Moravia (Hisense Europe), page « Ze závodu » : cuisinières et cuisson encastrable à Mariánské Údolí",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://hisense-europe.com/about-us",
+          "label": "Hisense Europe, « About us » : centre de production de Mariánské Údolí",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": {

@@ -33,7 +33,48 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "GB",
+      "city": "Leamington Spa",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.agarangemaster.co.uk/our-company/made-in-britain",
+          "label": "AGA Rangemaster, « Made in Britain », Leamington Spa : cuisinières Rangemaster",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.agarangemaster.co.uk/our-company/heritage/rangemaster-heritage",
+          "label": "AGA Rangemaster, « Rangemaster Heritage », 2015 : range cookers fabriqués à Leamington Spa",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "GB",
+      "city": "Telford",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.agarangemaster.co.uk/our-company/made-in-britain",
+          "label": "AGA Rangemaster, « Made in Britain », Telford : cuisinières AGA et Rayburn",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": {

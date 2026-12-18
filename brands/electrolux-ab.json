@@ -6,7 +6,32 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "refrigerator",
+        "freezer"
+      ],
+      "country": "IT",
+      "city": "Susegana",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://news.cision.com/electrolux/r/electrolux-to-invest-eur-130-million-in-italian-refrigeration-facility,c2856455",
+          "label": "Electrolux, communiqué du 03/07/2019 : usine de froid de Susegana",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://mb.cision.com/Main/1853/4107318/3271037.pdf",
+          "label": "Electrolux Group, rapport annuel 2024, p. 13 : Susegana parmi les usines",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "commitments": [

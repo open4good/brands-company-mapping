@@ -3,7 +3,8 @@
 against the v3 JSON schemas, then check the cross-file rules a schema cannot
 express: each `manufacturers[].company-id` exists in brands/, a vertical is
 listed at most once per brand, a company lists each commitment type at most
-once, and every Baromètre SAV note points to a declared edition and family.
+once, every manufacturing site country is an assigned ISO 3166-1 alpha-2 code,
+and every Baromètre SAV note points to a declared edition and family.
 Reports every violation, exits non-zero if any.
 
 Usage: python3 scripts/validate.py
@@ -115,6 +116,32 @@ def check_service_barometer(referential: dict) -> int:
     return errors
 
 
+# ISO 3166-1 alpha-2 officially assigned codes (ISO 3166 Maintenance Agency, 249 codes).
+ISO_3166_ALPHA2 = frozenset("""
+AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW
+BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI
+FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN
+IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME
+MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF
+PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV
+SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE
+YT ZA ZM ZW
+""".split())
+
+
+def check_manufacturing(path: pathlib.Path) -> int:
+    """Each manufacturing site country is an assigned ISO 3166-1 alpha-2 code
+    (the schema only checks the two-capital-letter form)."""
+    errors = 0
+    for i, site in enumerate(load(path).get("manufacturing", [])):
+        country = site.get("country")
+        if isinstance(country, str) and country not in ISO_3166_ALPHA2:
+            print(f"  {path.relative_to(REPO)} :: manufacturing/{i}/country: {country!r} is not an "
+                  f"assigned ISO 3166-1 alpha-2 code", file=sys.stderr)
+            errors += 1
+    return errors
+
+
 def check_commitments(path: pathlib.Path) -> int:
     """A company lists each commitment type at most once."""
     errors = 0
@@ -142,6 +169,7 @@ def main() -> int:
     for path in sorted((REPO / "brands").glob("*.json")):
         total += validate(path, company_validator)
         total += check_commitments(path)
+        total += check_manufacturing(path)
         company_ids.add(path.stem)
     companies = len(company_ids)
     referential = load(REPO / "brands-company-mapping.json")
