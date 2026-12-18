@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "id": "hisense-visual-technology-co-ltd",
+  "name": "Hisense Visual Technology Co., Ltd.",
+  "aliases": [],
+  "parentCompanyId": null,
+  "identifiers": {
+    "wikidata": "Q118132159"
+  },
+  "hq": {
+    "country": "CN",
+    "city": "Qingdao",
+    "sources": [
+      {
+        "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225051157.PDF",
+        "label": "Hisense Visual Technology annual report 2025, p. 6: registered and office address, Qingdao Economic and Technological Development Zone",
+        "retrievedAt": "2026-12-18"
+      }
+    ]
+  },
+  "manufacturing": [],
+  "scores": {},
+  "xmetas": [],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "GOU-4441",
+    "updatedAt": "2026-12-18"
+  }
+}

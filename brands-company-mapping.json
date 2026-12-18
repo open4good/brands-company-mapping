@@ -371,6 +371,28 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-led",
           "retrievedAt": "2026-12-16"
         }
+      ],
+      "manufacturers": [
+        {
+          "categories": [
+            "washing-machine",
+            "refrigerator",
+            "freezer"
+          ],
+          "company-id": "tcl-industries-holdings-co-ltd",
+          "sources": [
+            {
+              "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+              "label": "TCL Electronics Annual Report 2025, p. 101 (Major Suppliers): \"purchasing air conditioners, refrigerators, and washing machines from TCL Industries Holdings Group\"; p. 115: products purchased under the Master Sale and Purchase (2025-2027) Agreement with TCL Industries Holdings",
+              "retrievedAt": "2026-12-18"
+            },
+            {
+              "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401871.pdf",
+              "label": "TCL Electronics circular of 2026-08-24, p. 52 (independent financial adviser): \"The abovementioned TCL-branded smart products are manufactured by the subsidiaries and associates of TCL Industries Holdings.\"",
+              "retrievedAt": "2026-12-18"
+            }
+          ]
+        }
       ]
     },
     {
@@ -590,6 +612,21 @@
           "durability": 137,
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-led",
           "retrievedAt": "2026-12-16"
+        }
+      ],
+      "manufacturers": [
+        {
+          "categories": [
+            "tv"
+          ],
+          "company-id": "hisense-visual-technology-co-ltd",
+          "sources": [
+            {
+              "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225051157.PDF",
+              "label": "Hisense Visual Technology annual report 2025, p. 103: « 本公司主要从事显示产品、显示芯片的研发、生产和销售 » (R&D, production and sale of display products); p. 18: Hisense, Toshiba and Vidda brands; p. 196: Hisense Europe Electronics, Slovenia, manufacturing, 70 %",
+              "retrievedAt": "2026-12-18"
+            }
+          ]
         }
       ]
     },
@@ -3905,7 +3942,7 @@
     {
       "canonicalName": "BLACKVIEW",
       "normalizedName": "BLACKVIEW",
-      "company-id": "hong-kong-lelegao-technology-co-ltd",
+      "company-id": "doke-communication-hk-ltd",
       "status": "reviewed",
       "synonyms": [],
       "sources": [],

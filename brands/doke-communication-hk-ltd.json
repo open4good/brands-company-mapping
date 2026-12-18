@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 3,
+  "id": "doke-communication-hk-ltd",
+  "name": "DOKE COMMUNICATION (HK) LIMITED",
+  "aliases": [],
+  "parentCompanyId": null,
+  "identifiers": {},
+  "hq": {
+    "country": "HK",
+    "city": "Hong Kong",
+    "sources": [
+      {
+        "url": "https://www.blackview.hk/about-blackview",
+        "label": "Blackview « About »: « Company Name : DOKE COMMUNICATION (HK) LIMITED », San Po Kong, Kowloon",
+        "retrievedAt": "2026-12-18"
+      },
+      {
+        "url": "https://www.blackview.hk/terms-of-use",
+        "label": "Blackview Terms of Use: « the website was operated by DOKE COMMUNICATION (HK) LIMITED »",
+        "retrievedAt": "2026-12-18"
+      }
+    ]
+  },
+  "manufacturing": [],
+  "scores": {},
+  "xmetas": [],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "GOU-4441",
+    "updatedAt": "2026-12-18"
+  }
+}
