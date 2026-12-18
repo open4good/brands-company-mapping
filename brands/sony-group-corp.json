@@ -6,7 +6,41 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "MY",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.sony.co.jp/en/news-release/202603/26-0331E/index.html",
+          "label": "Sony, communiqué du 31/03/2026 (partenariat avec TCL) : Sony EMCS (Malaysia), fabrication des produits home entertainment, dont les TV BRAVIA",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "tv"
+      ],
+      "country": "CN",
+      "city": "Shanghai",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://www.sony.co.jp/en/news-release/202603/26-0331E/index.html",
+          "label": "Sony, communiqué du 31/03/2026 (partenariat avec TCL) : Shanghai Suoguang Visual Products, fabrication des produits home entertainment, dont les TV BRAVIA",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": null

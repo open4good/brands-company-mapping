@@ -26,7 +26,110 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "DE",
+      "city": "Gütersloh",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media.miele.com/media/ex/ce/presseartikel/2026/2025-miele-at-a-glance.pdf",
+          "label": "Miele, « Miele at a glance » 2025 (03/2026), p. 1 : Gütersloh, lave-linge et lavantes-séchantes",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "washing-machine"
+      ],
+      "country": "PL",
+      "city": "Ksawerów",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media.miele.com/media/ex/ce/presseartikel/2026/2025-miele-at-a-glance.pdf",
+          "label": "Miele, « Miele at a glance » 2025 (03/2026), p. 2 : Ksawerów, lave-linge",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "dishwasher"
+      ],
+      "country": "DE",
+      "city": "Bielefeld",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media.miele.com/media/ex/ce/presseartikel/2026/2025-miele-at-a-glance.pdf",
+          "label": "Miele, « Miele at a glance » 2025 (03/2026), p. 1 : Bielefeld, lave-vaisselle",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "dishwasher"
+      ],
+      "country": "CZ",
+      "city": "Uničov",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media.miele.com/media/ex/ce/presseartikel/2026/2025-miele-at-a-glance.pdf",
+          "label": "Miele, « Miele at a glance » 2025 (03/2026), p. 2 : Uničov, lave-vaisselle",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "DE",
+      "city": "Oelde",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media.miele.com/media/ex/ce/presseartikel/2026/2025-miele-at-a-glance.pdf",
+          "label": "Miele, « Miele at a glance » 2025 (03/2026), p. 2 : Oelde, fours",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "oven"
+      ],
+      "country": "US",
+      "city": "Opelika",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://media.miele.com/media/ex/ce/presseartikel/2026/2025-miele-at-a-glance.pdf",
+          "label": "Miele, « Miele at a glance » 2025 (03/2026), p. 2 : Opelika, fours et pianos de cuisson",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": {

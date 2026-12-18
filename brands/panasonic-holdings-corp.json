@@ -6,7 +6,65 @@
   "parentCompanyId": null,
   "identifiers": {},
   "hq": null,
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "MY",
+      "city": "Shah Alam",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://news.panasonic.com/global/topics/18384",
+          "label": "Panasonic Newsroom, 12/02/2026 : PAPAMY (Shah Alam), usine de climatiseurs individuels",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "JP",
+      "city": "Kusatsu",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://news.panasonic.com/jp/topics/206423",
+          "label": "Panasonic Newsroom Japon, 01/10/2025 : site de Kusatsu, développement et production de réfrigérateurs et de climatiseurs",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "categories": [
+        "air-conditioner"
+      ],
+      "country": "CN",
+      "city": "Guangzhou",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://news.panasonic.com/jp/press/jn230622-1",
+          "label": "Panasonic, communiqué du 22/06/2023 : climatiseurs individuels produits à Kusatsu et à Guangzhou",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://panasonic.co.jp/hvac-cc/corp/about/location/global",
+          "label": "Panasonic HVAC & CC, sites à l'étranger : Panasonic Appliances Air-Conditioning (Guangzhou), fabrication et vente",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": null

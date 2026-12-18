@@ -23,7 +23,25 @@
       }
     ]
   },
-  "manufacturing": [],
+  "manufacturing": [
+    {
+      "categories": [
+        "smartphones"
+      ],
+      "country": "CN",
+      "city": "Guanlan",
+      "type": "factory",
+      "confidence": "group_factory",
+      "sources": [
+        {
+          "url": "https://oukitel.com/pages/team",
+          "label": "OUKITEL, page « Team & Partners » : usine de Guanlan (Bao'an), ligne de fabrication de téléphones mobiles",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-18"
+        }
+      ]
+    }
+  ],
   "scores": {},
   "xmetas": [],
   "provenance": {
