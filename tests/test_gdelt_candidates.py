@@ -202,10 +202,13 @@ class MainTest(unittest.TestCase):
         _, stdout, _ = self.run_main(fake)
         candidates = json.loads(stdout)["candidates"]
         self.assertEqual(["https://www.a.fr/1?x=[2]#haut"], [c["url"] for c in candidates])
+        _, company_validator = validate.validators()
         for found in candidates:
             article = dict(found, language="fr", collectedFrom="GDELT", review={
                 "by": "goulven", "at": "2026-12-22T10:15:00Z", "ref": "GOU-4481/3f0c2a6e-1b2c-4d5e-8f90-a1b2c3d4e5f6"})
             self.assertIsNone(validate.news_rejection(article))
+            company = {"schemaVersion": 3, "id": "samsung", "name": "Samsung", "news": [article]}
+            self.assertEqual([], [error.message for error in company_validator.iter_errors(company)])
 
     def test_output_file(self):
         output = self.dir / "candidates.json"
