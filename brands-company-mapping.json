@@ -111,7 +111,13 @@
           "label": "REFRIGERATEUR ARMOIRE",
           "verticalIds": [
             "refrigerator"
-          ]
+          ],
+          "routing": {
+            "attribute": "REFRIGERATOR_TYPE",
+            "values": [
+              "ONE_DOOR"
+            ]
+          }
         },
         {
           "family": "refrigerateur-congelateur-en-bas",

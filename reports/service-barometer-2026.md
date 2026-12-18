@@ -194,6 +194,25 @@ The values exist in production after the open4goods release and the next batch; 
 beta after the batch (GOU-4440). `refrigerateur-armoire` and the refrigerator and oven derivations follow in
 open4goods PR 2/2.
 
+### Update GOU-4443 (2026-12-18)
+
+open4goods PR [#4363](https://github.com/open4good/open4goods/pull/4363) (2/2 of GOU-4440) derives the refrigerator
+and oven routing attributes the same way:
+
+- `REFRIGERATOR_TYPE` gets the new code `ONE_DOOR` ("REFRIGERATEUR 1 PORTE", "REFRIGERATEUR ARMOIRE"), routed here to
+  `refrigerateur-armoire`. Table-top wins over one-door and side-by-side over American; a "combiné",
+  "réfrigérateur-congélateur" or "2 portes" signal vetoes one-door and table-top, a "multi-portes", "4 portes" or
+  "French door" signal vetoes American. "Multi-portes" is not read as a value: Darty files combined fridges and
+  one-door fridges there. Simulated on the 4 136 rated refrigerators (production export of 2026-12-18): 2 751 with a
+  value (66.5 %, 667 before): bottom freezer 808, one-door 526, American 235, top freezer 260, table-top 206,
+  side-by-side 41, French door 8; 34 with disagreeing signals stay without value.
+- `OVEN_INSTALLATION_TYPE`: `BUILT_IN` ("FOUR ENCASTRABLE") and `FREE_STANDING` (cooker, gas cooker, range, free-standing
+  oven; the parent "fours et cuisinières" is excluded). Simulated on the 2 699 rated ovens: 2 506 with a value (92.8 %,
+  912 before), 15 without. `FREE_STANDING` routes nowhere: the four cooker families need the hob type.
+
+The values exist in production after the open4goods release and the next batch; the coverage is measured again on
+beta after the batch (GOU-4443).
+
 ### Coverage after routing
 
 Covered: rated products routed to a family in which their brand (canonical name or synonym of this referential)
