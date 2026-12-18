@@ -43,6 +43,11 @@
       "comment": "Sourced public commitments, shown as yes / no badges, never part of the ImpactScore. value false only when the consulted source states it, otherwise no entry. One entry per type at most (scripts/validate.py).",
       "items": { "$ref": "#/$defs/commitment" }
     },
+    "news": {
+      "type": "array",
+      "comment": "Press articles about the brands of the company, collected from GDELT and validated by Goulven. Display only: never a controversy, never part of the ImpactScore. scripts/validate.py also checks the rules of the nudger loader (review, https url, domain, plain title, dates).",
+      "items": { "$ref": "#/$defs/newsArticle" }
+    },
     "provenance": {
       "type": ["object", "null"],
       "additionalProperties": false,
@@ -139,6 +144,30 @@
       }
     },
     "isoDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "newsArticle": {
+      "type": "object",
+      "required": ["brand", "title", "url", "domain", "language", "seenAt", "collectedFrom", "review"],
+      "additionalProperties": false,
+      "properties": {
+        "brand": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "domain": { "type": "string" },
+        "language": { "type": "string" },
+        "seenAt": { "type": "string" },
+        "collectedFrom": { "type": "string" },
+        "review": {
+          "type": "object",
+          "required": ["by", "at", "ref"],
+          "additionalProperties": false,
+          "properties": {
+            "by": { "type": "string" },
+            "at": { "type": "string" },
+            "ref": { "type": "string" }
+          }
+        }
+      }
+    },
     "commitment": {
       "type": "object",
       "required": ["type", "value", "url", "retrievedAt"],

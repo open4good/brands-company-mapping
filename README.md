@@ -69,10 +69,34 @@ with every fact carrying its source URL and retrieval date.
   `scripts/import_service_barometer.py <edition> <file.csv>` writes the notes
   from the hand-entered CSV; brands absent from the referential are printed, not
   created. Each edition has its report, e.g. `reports/service-barometer-2026.md`.
+- **Press articles** (display only: never a controversy, never part of the
+  ImpactScore). A brand's optional `newsQuery` is its GDELT DOC 2.0 query (an
+  `OR` goes inside parentheses), e.g. `"newsQuery": "\"Samsung\""`. A company
+  file's optional `news` array holds the articles Goulven validated in the weekly
+  Paperclip checklist:
+
+  ```json
+  "news": [
+    { "brand": "SAMSUNG", "title": "...", "url": "https://www.example.fr/article", "domain": "example.fr",
+      "language": "fr", "seenAt": "2026-12-15T08:30:00Z", "collectedFrom": "GDELT",
+      "review": { "by": "goulven", "at": "2026-12-22T10:15:00Z", "ref": "GOU-4481/<interactionId>" } }
+  ]
+  ```
+
+  `scripts/validate.py` applies the rules of the nudger loader: `review.by` is
+  `goulven`, `review.ref` is `GOU-<n>/<interaction UUID>` (never a URL),
+  `review.at` and `seenAt` are ISO 8601 date-times with offset and
+  `review.at >= seenAt`, `url` is an absolute `https` URL, `domain` is its host
+  lower-cased without `www.`, `title` is plain text of 300 characters at most,
+  `collectedFrom` is `GDELT`, `language` is `fr`, and `brand` is a
+  `canonicalName` whose `company-id` is this file. `seenAt` is GDELT's
+  `seendate` (collection, not publication). Without a valid `review`, an
+  article never enters a company file.
 - `brands/<id>.json` — one file per company, holding the enriched v3 record.
 - `schema/*.json` — JSON Schema (draft 2020-12) for both files. CI validates
   every file against them (`scripts/validate.py`), plus the cross-file rules of
-  `manufacturers` and of the Baromètre SAV.
+  `manufacturers`, of the Baromètre SAV and of `news`; `python3 -m unittest
+  discover -s tests` tests the scripts.
 - `scripts/migrate_v2_to_v3.py` — one-shot v2 → v3 migration (already applied).
 - `scripts/manufacturing_coverage.py` — share of brand × vertical pairs for which
   the brand page displays at least one manufacturing site, by confidence, from a
