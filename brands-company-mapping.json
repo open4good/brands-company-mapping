@@ -369,7 +369,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-oled",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Samsung (Galaxy OR smartphone OR téléviseur OR électroménager OR \"Samsung Electronics\")"
     },
     {
       "canonicalName": "TCL",
@@ -431,7 +432,8 @@
             }
           ]
         }
-      ]
+      ],
+      "newsQuery": "TCL (téléviseur OR télévision OR smartphone OR QLED OR \"TCL Electronics\")"
     },
     {
       "canonicalName": "LG",
@@ -518,7 +520,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-oled",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "(\"LG Electronics\" OR \"LG OLED\" OR \"téléviseur LG\" OR \"TV LG\" OR \"LG Gram\" OR \"électroménager LG\")"
     },
     {
       "canonicalName": "PHILIPS",
@@ -565,7 +568,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-oled",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Philips (téléviseur OR télévision OR Ambilight OR rasoir OR \"brosse à dents\" OR \"TP Vision\" OR aspirateur OR Hue)"
     },
     {
       "canonicalName": "BOSH",
@@ -666,7 +670,8 @@
             }
           ]
         }
-      ]
+      ],
+      "newsQuery": "Hisense"
     },
     {
       "canonicalName": "ASUS",
@@ -744,7 +749,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-lave-vaisselle",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Bosch (électroménager OR \"lave-vaisselle\" OR \"lave-linge\" OR réfrigérateur OR aspirateur OR four)"
     },
     {
       "canonicalName": "BEKO",
@@ -875,7 +881,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-sous-plan",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Beko (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR Arcelik)"
     },
     {
       "canonicalName": "ACER",
@@ -952,7 +959,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-congelateur-en-bas",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Candy (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR aspirateur OR Haier) -\"Candy Crush\""
     },
     {
       "canonicalName": "WHIRLPOOL",
@@ -1090,7 +1098,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-multi-portes",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Whirlpool"
     },
     {
       "canonicalName": "LENOVO",
@@ -1159,7 +1168,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-oled",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Sony (Bravia OR téléviseur OR casque OR Xperia OR \"appareil photo\" OR enceinte OR Walkman)"
     },
     {
       "canonicalName": "ELECTROLUX",
@@ -1264,7 +1274,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-lave-vaisselle",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Electrolux"
     },
     {
       "canonicalName": "HAIER",
@@ -1349,7 +1360,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-multi-portes",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Haier"
     },
     {
       "canonicalName": "SMEG",
@@ -1371,7 +1383,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-cuisiniere-mixte",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Smeg"
     },
     {
       "canonicalName": "HOOVER",
@@ -1447,7 +1460,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-multi-portes",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Siemens (électroménager OR \"lave-vaisselle\" OR \"lave-linge\" OR réfrigérateur OR BSH)"
     },
     {
       "canonicalName": "INDESIT",
@@ -1551,7 +1565,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-congelateur-en-bas",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Indesit"
     },
     {
       "canonicalName": "TEFAL",
@@ -1792,7 +1807,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-led",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Thomson (téléviseur OR télévision OR \"Google TV\" OR électroménager OR Talisman) -\"Thomson Reuters\""
     },
     {
       "canonicalName": "PANASONIC",
@@ -1803,7 +1819,8 @@
       "sources": [],
       "official-domains": [
         "panasonic.com"
-      ]
+      ],
+      "newsQuery": "Panasonic"
     },
     {
       "canonicalName": "FUJITSU",
@@ -1882,7 +1899,8 @@
       "sources": [],
       "official-domains": [
         "continentaledison.com"
-      ]
+      ],
+      "newsQuery": "\"Continental Edison\""
     },
     {
       "canonicalName": "HOTPOINT",
@@ -1896,7 +1914,8 @@
         "docs.hotpoint.*",
         "docs.whirlpool.*",
         "hotpoint.*"
-      ]
+      ],
+      "newsQuery": "Hotpoint"
     },
     {
       "canonicalName": "MEDION",
@@ -1954,7 +1973,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-cuisiniere-vitroceramique",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Schneider (téléviseur OR télévision OR électroménager OR réfrigérateur OR \"lave-linge\" OR \"Schneider Consumer\") -\"Schneider Electric\""
     },
     {
       "canonicalName": "KRUPS",
@@ -2153,7 +2173,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-telephonie-et-objets-connectes/famille-telephonie-et-objets-connectes-smartphone",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Apple (iPhone OR iPad OR MacBook OR \"Apple Watch\" OR AirPods)"
     },
     {
       "canonicalName": "XGIMI",
@@ -2201,7 +2222,8 @@
       "official-domains": [
         "boutique.brandt.fr",
         "brandt.com"
-      ]
+      ],
+      "newsQuery": "Brandt (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR cuisinière OR Cafom OR \"Saint-Jean-de-la-Ruelle\" OR Vendôme)"
     },
     {
       "canonicalName": "COMBISTEEL",
@@ -2244,7 +2266,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-lave-vaisselle",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Miele"
     },
     {
       "canonicalName": "OPTOMA",
@@ -2352,7 +2375,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-congelateur-armoire",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Frigelux"
     },
     {
       "canonicalName": "SEVERIN",
@@ -2599,7 +2623,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-gros-electromenager/famille-gros-electromenager-refrigerateur-sous-plan",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Liebherr (réfrigérateur OR congélateur OR frigo OR électroménager OR \"cave à vin\")"
     },
     {
       "canonicalName": "ATOSA",
@@ -2805,7 +2830,8 @@
           "url": "https://www.darty.com/barometre-sav/univers-tv/famille-tv-tv-led",
           "retrievedAt": "2026-12-16"
         }
-      ]
+      ],
+      "newsQuery": "Proline (Darty OR téléviseur OR électroménager OR \"lave-linge\" OR réfrigérateur)"
     },
     {
       "canonicalName": "DYMO",
@@ -3274,7 +3300,8 @@
       "sources": [],
       "official-domains": [
         "gorenje.com"
-      ]
+      ],
+      "newsQuery": "Gorenje"
     },
     {
       "canonicalName": "AUNA",
@@ -3987,7 +4014,8 @@
       "official-domains": [
         "blackview.hk",
         "blackview.us"
-      ]
+      ],
+      "newsQuery": "Blackview"
     },
     {
       "canonicalName": "HUAWEI",
@@ -4022,7 +4050,8 @@
       "sources": [],
       "official-domains": [
         "oukitel.com"
-      ]
+      ],
+      "newsQuery": "Oukitel"
     },
     {
       "canonicalName": "DOOGEE",
@@ -4443,7 +4472,8 @@
       "status": "reviewed",
       "synonyms": [],
       "sources": [],
-      "official-domains": []
+      "official-domains": [],
+      "newsQuery": "Falcon (cuisinière OR \"piano de cuisson\" OR Rangemaster OR électroménager) -Dassault"
     }
   ],
   "suggestions": [
