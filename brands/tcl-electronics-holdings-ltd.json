@@ -3,9 +3,32 @@
   "id": "tcl-electronics-holdings-ltd",
   "name": "TCL Electronics Holdings Ltd.",
   "aliases": [],
-  "parentCompanyId": null,
-  "identifiers": {},
-  "hq": null,
+  "parentCompanyId": "tcl-industries-holdings-co-ltd",
+  "identifiers": {
+    "wikidata": "Q29468800",
+    "lei": "5299000Y9D001SNNTJ48"
+  },
+  "hq": {
+    "country": "HK",
+    "city": "Hong Kong",
+    "sources": [
+      {
+        "url": "https://doc.irasia.com/listco/hk/tclelectronics/annual/2025/ar2025.pdf",
+        "label": "TCL Electronics Annual Report 2025, notes to the financial statements, note 1: principal place of business in Hong Kong Science Park (registered office: Cayman Islands); ultimate holding company: TCL Industries Holdings",
+        "retrievedAt": "2026-12-22"
+      },
+      {
+        "url": "https://www.wikidata.org/wiki/Q29468800",
+        "label": "Wikidata",
+        "retrievedAt": "2026-12-22"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/5299000Y9D001SNNTJ48",
+        "label": "GLEIF (LEI lapsed)",
+        "retrievedAt": "2026-12-22"
+      }
+    ]
+  },
   "manufacturing": [
     {
       "categories": [
@@ -133,5 +156,18 @@
   ],
   "scores": {},
   "xmetas": [],
-  "provenance": null
+  "commitments": [
+    {
+      "type": "cdp_score",
+      "value": true,
+      "detail": "B (2026)",
+      "url": "https://www.cdp.net/en/data/scores",
+      "retrievedAt": "2026-12-22"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "006",
+    "updatedAt": "2026-12-22"
+  }
 }

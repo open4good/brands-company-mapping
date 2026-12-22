@@ -4,8 +4,25 @@
   "name": "Liebherr-International AG",
   "aliases": [],
   "parentCompanyId": null,
-  "identifiers": {},
-  "hq": null,
+  "identifiers": {
+    "lei": "52990074N8ID7UPV7A95"
+  },
+  "hq": {
+    "country": "CH",
+    "city": "Bulle",
+    "sources": [
+      {
+        "url": "https://www.liebherr.com/en-int/group/about-liebherr/company-profile/organizational-structure/organizational-structure-3935087",
+        "label": "Liebherr, organizational structure: \"The central parent company of the Liebherr Group is Liebherr-International AG in Bulle, Switzerland\"",
+        "retrievedAt": "2026-12-22"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/52990074N8ID7UPV7A95",
+        "label": "GLEIF",
+        "retrievedAt": "2026-12-22"
+      }
+    ]
+  },
   "manufacturing": [
     {
       "categories": [
@@ -77,5 +94,18 @@
   ],
   "scores": {},
   "xmetas": [],
-  "provenance": null
+  "commitments": [
+    {
+      "type": "csrd_report",
+      "value": true,
+      "detail": "ESRS, 2025",
+      "url": "https://www-assets.liebherr.com/media/bu-media/lhbu-corp/documents/brochures/corporate-responsibility/files/2025/liebherr-sustainability-statement-2025_en.pdf",
+      "retrievedAt": "2026-12-22"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "006",
+    "updatedAt": "2026-12-22"
+  }
 }
