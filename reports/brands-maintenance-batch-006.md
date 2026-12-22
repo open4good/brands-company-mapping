@@ -160,9 +160,14 @@ Not read in this run (one batch, 5 companies), still open:
 
 - `csrd_report` of BSH, Haier Smart Home, Hisense Home Appliances, Whirlpool and Apple (left to "next batch" by batch 005).
 - Arçelik `csrd_report`: decision left open by batch 004.
-- **AdlC 24-D-11** also fines LG (€15,500,000), Electrolux (€44,500,000) and Miele (€14,250,000). `lg-electronics-inc`,
-  `electrolux-ab` and `miele-cie-kg` do not carry the decision. Miele comes up in the next batches; the first two are
-  already treated and need a decision of the reviewer.
+- **AdlC 24-D-11**, LG and Electrolux: done on 2026-12-22 (GOU-4846). `lg-electronics-inc` (€15,500,000, 18 September 2009
+  to 31 December 2014) and `electrolux-ab` (€44,500,000, 3 July 2009 to 31 December 2014) carry the decision; LG Electronics
+  Inc. and AB Electrolux are fined as parent companies, jointly with their subsidiaries (full text, articles 2 and 4, PDF
+  p. 298-299). The `smeg-spa` wording is corrected: one vertical agreement between Smeg and its distributors, on large
+  appliances, not several.
+- **AdlC 24-D-11**, Miele (€14,250,000): still open, `miele-cie-kg` does not carry the decision and comes up in the next
+  batches. The decision fines Miele société par actions simplifiée, Imanto AG and Miele Beteiligungs GmbH, not a company
+  named Miele & Cie. KG: check the link first.
 
 ## Check after merge
 

@@ -262,7 +262,16 @@
     }
   ],
   "scores": {},
-  "xmetas": [],
+  "xmetas": [
+    {
+      "key": "controversy.adlc-24-d-11",
+      "type": "controversy",
+      "value": "Autorité de la concurrence, décision 24-D-11 du 19 décembre 2024 : sanction de 15 500 000 € à LG (LG Electronics France SAS, LG Electronics European Holding B.V. et LG Electronics Inc., solidairement) pour une entente verticale généralisée avec ses distributeurs sur les prix de vente au détail de ses produits de petit et de gros électroménager, du 18 septembre 2009 au 31 décembre 2014. La décision fait l'objet d'un recours devant la cour d'appel de Paris.",
+      "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-des-pratiques-mises-en-oeuvre-dans-le-secteur-de-la-fabrication-et-de-la-1",
+      "retrievedAt": "2026-12-22",
+      "lang": "fr"
+    }
+  ],
   "commitments": [
     {
       "type": "sbti_validated",
