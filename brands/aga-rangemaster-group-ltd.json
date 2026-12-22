@@ -54,6 +54,12 @@
           "label": "AGA Rangemaster, « Rangemaster Heritage », 2015 : range cookers fabriqués à Leamington Spa",
           "license": "Données publiées par la société",
           "retrievedAt": "2026-12-18"
+        },
+        {
+          "url": "https://www.agarangemaster.co.uk/our-brands",
+          "label": "AGA Rangemaster, « Our Brands » : modèles Rangemaster vendus en Europe sous la marque Falcon",
+          "license": "Données publiées par la société",
+          "retrievedAt": "2026-12-22"
         }
       ]
     },
@@ -78,8 +84,8 @@
   "scores": {},
   "xmetas": [],
   "provenance": {
-    "maintainedBy": "brands-maintenance",
-    "batch": "002",
-    "updatedAt": "2026-12-03"
+    "maintainedBy": "maintenance-marques",
+    "batch": "006",
+    "updatedAt": "2026-12-22"
   }
 }

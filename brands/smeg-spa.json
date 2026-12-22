@@ -4,8 +4,26 @@
   "name": "SMEG SPA",
   "aliases": [],
   "parentCompanyId": null,
-  "identifiers": {},
-  "hq": null,
+  "identifiers": {
+    "wikidata": "Q1995486",
+    "lei": "81560026E8709B24C402"
+  },
+  "hq": {
+    "country": "IT",
+    "city": "Guastalla",
+    "sources": [
+      {
+        "url": "https://www.wikidata.org/wiki/Q1995486",
+        "label": "Wikidata",
+        "retrievedAt": "2026-12-22"
+      },
+      {
+        "url": "https://api.gleif.org/api/v1/lei-records/81560026E8709B24C402",
+        "label": "GLEIF",
+        "retrievedAt": "2026-12-22"
+      }
+    ]
+  },
   "manufacturing": [
     {
       "categories": [
@@ -35,6 +53,28 @@
     }
   ],
   "scores": {},
-  "xmetas": [],
-  "provenance": null
+  "xmetas": [
+    {
+      "key": "controversy.adlc-24-d-11",
+      "type": "controversy",
+      "value": "Autorité de la concurrence, décision 24-D-11 du 19 décembre 2024 : sanction de 4 800 000 € à Smeg (Smeg France SAS et Smeg S.p.A., solidairement) pour des ententes verticales sur les prix de vente d'électroménager (2007-2014). La décision fait l'objet d'un recours devant la cour d'appel de Paris.",
+      "url": "https://www.autoritedelaconcurrence.fr/fr/decision/relative-des-pratiques-mises-en-oeuvre-dans-le-secteur-de-la-fabrication-et-de-la-1",
+      "retrievedAt": "2026-12-22",
+      "lang": "fr"
+    }
+  ],
+  "commitments": [
+    {
+      "type": "cdp_score",
+      "value": true,
+      "detail": "B (2025)",
+      "url": "https://www.smeg.com/binaries/content/assets/smeg/sustainability-report/smeg_sustainability_report_2025_en.pdf",
+      "retrievedAt": "2026-12-22"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "006",
+    "updatedAt": "2026-12-22"
+  }
 }
