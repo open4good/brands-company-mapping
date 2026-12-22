@@ -168,6 +168,13 @@ Not read in this run (one batch, 5 companies), still open:
 - **AdlC 24-D-11**, Miele (€14,250,000): still open, `miele-cie-kg` does not carry the decision and comes up in the next
   batches. The decision fines Miele société par actions simplifiée, Imanto AG and Miele Beteiligungs GmbH, not a company
   named Miele & Cie. KG: check the link first.
+- **AdlC 24-D-11**, SEB (€189,500,000): still open, for the next batch. Groupe SEB France and Groupe SEB Retailing are fined
+  as authors, SEB SA as parent company, jointly, for small appliances, 12 November 2008 to 15 October 2013 (full text,
+  articles 2 and 4, PDF p. 298-299).
+- **AdlC 24-D-11**, BSH and Whirlpool: wording of batch 005 corrected on 2026-12-22 (GOU-4876). "2007-2014" was wrong for
+  both: 16 April 2009 to 31 December 2014 for BSH (one agreement), 1 January 2008 to 31 December 2014 for Whirlpool and
+  2 March 2009 to 31 December 2014 for Indesit (two agreements), all on large appliances (full text, table 8 and article 2,
+  PDF p. 292 and 298-299).
 
 ## Check after merge
 
