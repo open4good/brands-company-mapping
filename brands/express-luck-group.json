@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 3,
+  "id": "express-luck-group",
+  "name": "Express LUCK Group",
+  "aliases": [
+    "Express LUCK"
+  ],
+  "parentCompanyId": null,
+  "identifiers": {},
+  "hq": {
+    "country": "HK",
+    "city": null,
+    "lat": null,
+    "lon": null,
+    "sources": [
+      {
+        "url": "https://www.expressluck.com/en/about",
+        "label": "Express LUCK Group, « About » : « Hong Kong - Head Office »",
+        "retrievedAt": "2026-12-23"
+      }
+    ]
+  },
+  "manufacturing": [],
+  "scores": {},
+  "xmetas": [
+    {
+      "key": "fact.smart-tech-brand-owner",
+      "type": "fact",
+      "value": "The Smart Tech website states that the brand belongs to Express LUCK.",
+      "url": "https://www.smarttech-tv.com/about-smarttech/",
+      "retrievedAt": "2026-12-23",
+      "validUntil": null,
+      "lang": "en"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "updatedAt": "2026-12-23"
+  }
+}
