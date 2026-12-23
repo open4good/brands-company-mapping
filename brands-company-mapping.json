@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-23",
   "serviceBarometerEditions": [
     {
       "edition": "2026",
@@ -1903,7 +1903,9 @@
       "normalizedName": "MEDION",
       "company-id": "lenovo-group-ltd",
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "MEDION AG"
+      ],
       "sources": [],
       "official-domains": []
     },
@@ -2187,7 +2189,9 @@
       "normalizedName": "SMART TECH",
       "company-id": "hainan-jinpan-smart-technology-co-ltd",
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "SMARTTECH"
+      ],
       "sources": [],
       "official-domains": []
     },
@@ -2219,7 +2223,10 @@
       "normalizedName": "MIELE",
       "company-id": "miele-cie-kg",
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "MIELE & CIE KG",
+        "MIELE & CIE. KG"
+      ],
       "sources": [],
       "official-domains": [
         "miele.com",
@@ -2359,7 +2366,10 @@
       "normalizedName": "SEVERIN",
       "company-id": null,
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "SEVERIN ELEKTROGERATE GMBH",
+        "SEVERIN ELEKTROGRATE GMBH"
+      ],
       "sources": [],
       "official-domains": []
     },
@@ -3299,7 +3309,9 @@
       "normalizedName": "ESSENTIEL B",
       "company-id": null,
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "ESSENTIELB"
+      ],
       "sources": [],
       "official-domains": [
         "boulanger.com"
@@ -4029,7 +4041,9 @@
       "normalizedName": "DOOGEE",
       "company-id": null,
       "status": "reviewed",
-      "synonyms": [],
+      "synonyms": [
+        "SHENZHEN DOOGEE HENGTONG TECHNOLOGY CO.,LTD"
+      ],
       "sources": [],
       "official-domains": [
         "doogee.com"
