@@ -264,6 +264,15 @@ class ValidateRepositoryTest(unittest.TestCase):
         self.assertIn("BEKO/newsQuery: company-id 'arcelik-as' has no brands/arcelik-as.json", stderr.getvalue())
         self.assertIn("AEG/newsQuery: company-id None", stderr.getvalue())
 
+    def test_news_query_syntax_is_checked(self):
+        referential = {"version": 3, "brands": [
+            {"canonicalName": "APPLE", "company-id": "apple-inc", "newsQuery": 'Apple (iPhone OR "Apple Watch")'},
+            {"canonicalName": "SAMSUNG", "company-id": "samsung", "newsQuery": "Samsung sourcelang:french"}]}
+        stderr = io.StringIO()
+        with redirect_stderr(stderr):
+            self.assertEqual(1, validate.check_news_queries(referential, {"apple-inc", "samsung"}))
+        self.assertIn("SAMSUNG/newsQuery: unsupported syntax at 'sourcelang:french'", stderr.getvalue())
+
     def test_news_query_is_optional_non_empty_string(self):
         def referential(**brand):
             return {"version": 3, "brands": [dict({"canonicalName": "SAMSUNG"}, **brand)]}

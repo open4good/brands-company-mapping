@@ -6,7 +6,8 @@ listed at most once per brand, a company lists each commitment type at most
 once, every manufacturing site country is an assigned ISO 3166-1 alpha-2 code,
 every Baromètre SAV note points to a declared edition and family, every
 press article (`news`) follows the rules of the nudger loader and belongs to a
-brand of its company, and a brand with a `newsQuery` has a company file.
+brand of its company, and a `newsQuery` has a supported syntax and a brand with a
+company file.
 Reports every violation, exits non-zero if any.
 
 Usage: python3 scripts/validate.py
@@ -18,6 +19,9 @@ import json
 import pathlib
 import re
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from news_query import Query, QuerySyntaxError  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SCHEMA_DIR = REPO / "schema"
@@ -56,13 +60,19 @@ def check_manufacturers(referential: dict, company_ids: set) -> int:
 
 def check_news_queries(referential: dict, company_ids: set) -> int:
     """A brand with a `newsQuery` has a company file: its articles go there, and the GDELT collector reports
-    a brand without one as an error every week."""
+    a brand without one as an error every week, like a `newsQuery` it cannot evaluate."""
     errors = 0
     for brand in referential.get("brands", []):
         company_id = brand.get("company-id")
         if brand.get("newsQuery") and company_id not in company_ids:
             print(f"  brands-company-mapping.json :: {brand.get('canonicalName')}/newsQuery: company-id "
                   f"{company_id!r} has no brands/{company_id}.json", file=sys.stderr)
+            errors += 1
+        try:
+            if isinstance(brand.get("newsQuery"), str):  # the schema reports the other types
+                Query(brand["newsQuery"])
+        except QuerySyntaxError as e:
+            print(f"  brands-company-mapping.json :: {brand.get('canonicalName')}/newsQuery: {e}", file=sys.stderr)
             errors += 1
     return errors
 

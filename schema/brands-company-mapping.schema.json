@@ -60,7 +60,7 @@
             "items": { "$ref": "#/$defs/serviceBarometerRating" }
           },
           "newsQuery": {
-            "comment": "GDELT DOC 2.0 query of the brand, read by the GDELT candidates collector only (press articles, lot 4). The collector appends the French-sources filter itself.",
+            "comment": "Query of the brand on the title and description of the GDELT articles, read by the GDELT candidates collector only (press articles, lot 4). Syntax: scripts/news_query.py, checked by scripts/validate.py. The collector filters the French sources itself.",
             "type": "string",
             "minLength": 1,
             "pattern": "\\S"

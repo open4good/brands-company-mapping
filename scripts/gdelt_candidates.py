@@ -2,36 +2,40 @@
 """Collect candidate press articles from GDELT for the brands that have a
 `newsQuery`, for the weekly review by Goulven (lot 4, GOU-3727).
 
-"French sources" means `sourcelang:french` AND `sourcecountry:france`: both
-filters are appended to the brand's `newsQuery`, and the returned `language`
-and `sourcecountry` are checked again. Only the last 7 days are asked
-(`timespan=7d`), through the GDELT DOC 2.0 API in `mode=artlist`,
-`format=json`.
+The source is the GDELT Article List (GAL): one static gzip file per minute, one
+JSON article per line. The files of the last 7 complete UTC days are read once
+for all the brands, over 12 connections at most, without anything written on
+disk. Most minutes have no file: a 404 is normal.
+
+"French sources" means `lang` = `fr` AND a url host listed in
+`scripts/french_media.txt`, a list reviewed in PR (GAL has no country). The
+`newsQuery` is evaluated here, on the title and the description
+(`scripts/news_query.py`).
 
 Each candidate is `{brand, title, url, domain, seenAt}`: `brand` is the
 canonicalName, `domain` is recomputed from `url` (host without `www.`), `seenAt`
-is GDELT's `seendate` (collection date, not publication) in ISO 8601 UTC.
-`socialimage` and the other GDELT fields are ignored. A candidate is kept only
-when `scripts/validate.py` (rules of the nudger loader) would accept it as is in
-the company file once reviewed: an https URL that java.net.URI parses, a
+is the minute of the file (collection date, not publication: GAL's `date` may be
+weeks older) in ISO 8601 UTC. The other GAL fields are ignored. A candidate is
+kept only when `scripts/validate.py` (rules of the nudger loader) would accept it
+as is in the company file once reviewed: an https URL that java.net.URI parses, a
 plain-text title of 300 characters at most, and a brand whose company has a file
-under `brands/` (a brand without one is reported as an error, without calling
-GDELT). Candidates are deduplicated per brand by URL and by title. `counts` gives,
-per brand, the articles received, kept and dropped by reason.
+under `brands/` (a brand without one is reported as an error). Candidates are
+deduplicated per brand by URL and by title, the first collected wins. `counts`
+gives, per brand, the French-language articles its query matches (received), kept
+and dropped by reason; `days` gives, per day, the files, French-language articles
+and invalid lines read.
 
 The script only reads the referential: it prints the candidates on stdout or
 writes them to `--output`, never under `brands/`. A candidate is not an article
 of the referential: it is written to a company file only after Goulven has
 validated it (with a `review`).
 
-Rate: two calls are at least 10 s apart. A refusal (HTTP 429 or GDELT's
-"Please limit requests" message) is retried after 20 s, then 40 s; at the third
-refusal the script stops, writes the candidates already collected, lists the
-brands not called in `errors` and exits 3.
+Missing data shows in `errors`: a file still unreadable after 3 attempts, a day
+without any file or without any French-language article, a brand whose `newsQuery`
+has an unsupported syntax or whose company has no file. The candidates of the
+rest are written all the same.
 
-Exit codes: 0 all brands collected; 1 a brand failed (HTTP error, invalid JSON,
-empty answer, no company file), the others are written; 2 usage error; 3 stopped
-on GDELT's rate limit.
+Exit codes: 0 everything read; 1 `errors` is not empty; 2 usage error.
 
 Usage:
   python3 scripts/gdelt_candidates.py [--output FILE] [--brand NAME ...]
@@ -40,110 +44,111 @@ No dependency besides the standard library.
 """
 import argparse
 import collections
+import concurrent.futures
 import datetime
+import gzip
 import http.client
+import io
 import json
 import pathlib
 import sys
+import threading
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
+import zlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from news_query import Query, QuerySyntaxError, searchable  # noqa: E402
 from validate import NEWS_LANGUAGE, NEWS_REVIEWER, NEWS_SOURCE, https_host, news_rejection  # noqa: E402
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 REFERENTIAL = REPO / "brands-company-mapping.json"
 BRANDS_DIR = REPO / "brands"
+FRENCH_MEDIA = REPO / "scripts" / "french_media.txt"
 
-API_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
-FRENCH_SOURCES = "sourcelang:french sourcecountry:france"
-TIMESPAN = "7d"
-MAX_RECORDS = 75
-MIN_INTERVAL_SECONDS = 10
-RETRY_DELAYS_SECONDS = (20, 40)
-MAX_REFUSALS = len(RETRY_DELAYS_SECONDS) + 1
-TIMEOUT_SECONDS = 60
+GAL_URL = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv3/gal/"
+DAYS = 7
+CONNECTIONS = 12
+RETRY_DELAYS_SECONDS = (2, 10)
+MAX_UNREAD_FILES = 50
+TIMEOUT_SECONDS = 30
 USER_AGENT = "open4good-brands-company-mapping/gdelt_candidates (+https://github.com/open4good/brands-company-mapping)"
-RATE_LIMIT_MESSAGE = "please limit requests"
 
-EXIT_OK, EXIT_BRAND_FAILED, EXIT_USAGE, EXIT_RATE_LIMITED = 0, 1, 2, 3
-
-
-NOT_CALLED = "not called: stopped on GDELT's rate limit"
+EXIT_OK, EXIT_INCOMPLETE, EXIT_USAGE = 0, 1, 2
 
 
-class RateLimited(Exception):
-    """GDELT refused MAX_REFUSALS times in a row."""
+class Unread(Exception):
+    """A GAL file exists, or may exist, and could not be read."""
 
 
-class BrandFailed(Exception):
-    """GDELT answered something else than a list of articles."""
+class Gal:
+    """Downloads GAL files, with one kept-alive connection per thread."""
 
+    def __init__(self, url=GAL_URL, sleep=time.sleep):
+        self.url, self.sleep = urllib.parse.urlsplit(url), sleep
+        self.local = threading.local()
 
-def fetch(url):
-    """GET url, return (status, body). Network errors raise BrandFailed."""
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            return response.status, response.read().decode("utf-8", errors="replace")
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", errors="replace")
-    except (urllib.error.URLError, http.client.HTTPException, OSError) as e:
-        raise BrandFailed(f"network error: {e}") from e
+    def _get(self, path):
+        connection = getattr(self.local, "connection", None)
+        if connection is None:
+            kind = http.client.HTTPSConnection if self.url.scheme == "https" else http.client.HTTPConnection
+            connection = self.local.connection = kind(self.url.netloc, timeout=TIMEOUT_SECONDS)
+        try:
+            connection.request("GET", path, headers={"User-Agent": USER_AGENT})
+            response = connection.getresponse()
+            return response.status, response.read()
+        except BaseException:
+            connection.close()
+            self.local.connection = None
+            raise
 
-
-class Client:
-    """Calls GDELT at most once every MIN_INTERVAL_SECONDS, with retries on refusal."""
-
-    def __init__(self, fetch=fetch, sleep=time.sleep, clock=time.monotonic, log=None):
-        self.fetch, self.sleep, self.clock = fetch, sleep, clock
-        self.log = log or (lambda message: print(message, file=sys.stderr))
-        self.last_call = None
-
-    def _wait(self, seconds):
-        if self.last_call is not None:
-            remaining = self.last_call + seconds - self.clock()
-            if remaining > 0:
-                self.sleep(remaining)
-
-    def articles(self, query):
-        """Articles of the query in the last TIMESPAN, from French sources."""
-        url = API_URL + "?" + urllib.parse.urlencode({
-            "query": f"{query} {FRENCH_SOURCES}", "mode": "artlist", "format": "json",
-            "timespan": TIMESPAN, "maxrecords": MAX_RECORDS, "sort": "datedesc",
-        })
-        for refusal in range(MAX_REFUSALS):
-            self._wait(RETRY_DELAYS_SECONDS[refusal - 1] if refusal else MIN_INTERVAL_SECONDS)
-            self.last_call = self.clock()
-            status, body = self.fetch(url)
-            if status == 429 or RATE_LIMIT_MESSAGE in body[:200].lower():
-                self.log(f"GDELT rate limit (HTTP {status}, refusal {refusal + 1}/{MAX_REFUSALS}) for {query!r}")
-                continue
-            if status != 200:
-                raise BrandFailed(f"HTTP {status}: {body[:200].strip()}")
-            if not body.strip():  # GDELT says "no article" with {}: an empty answer may be a silent rate limit
-                raise BrandFailed(f"HTTP {status} with an empty body {body[:80]!r}, not GDELT's {{}} for no article")
+    def file(self, minute):
+        """The gzip bytes of the file of a minute, None when there is none (404)."""
+        path = f"{self.url.path}{minute:%Y%m%d%H%M}00.gal.json.gz"
+        for delay in (*RETRY_DELAYS_SECONDS, None):
             try:
-                payload = json.loads(body, strict=False)  # a raw tab in a title must not fail the brand
-            except json.JSONDecodeError:
-                raise BrandFailed(f"invalid JSON: {body[:200].strip()}") from None
-            if not isinstance(payload, dict) or not isinstance(payload.get("articles", []), list):
-                raise BrandFailed("JSON without an articles list")
-            if not payload.get("articles"):
-                self.log(f"GDELT HTTP {status}: no article, body {body.strip()[:80]!r}, for {query!r}")
-            return payload.get("articles", [])
-        raise RateLimited(f"GDELT refused {MAX_REFUSALS} times in a row (rate limit); stopped")
+                status, body = self._get(path)
+                if status == 200:
+                    return body
+                if status == 404:
+                    return None
+                failure = f"HTTP {status}"
+            except (OSError, http.client.HTTPException) as e:
+                failure = f"network error: {type(e).__name__} {e}".strip()
+            if delay is not None:
+                self.sleep(delay)
+        raise Unread(failure)
 
 
-def seen_at(seendate):
-    """GDELT seendate (20261215T083000Z) as ISO 8601 UTC, None if unreadable."""
-    try:
-        parsed = datetime.datetime.strptime(seendate, "%Y%m%dT%H%M%SZ")
-    except (TypeError, ValueError):
-        return None
-    return parsed.strftime("%Y-%m-%dT%H:%M:%SZ")
+class FileContent:
+    """What one GAL file holds for the brands: matches is [(brand, article)]."""
+
+    def __init__(self, body, queries):
+        self.matches, self.french, self.invalid = [], 0, 0
+        try:
+            with gzip.open(io.BytesIO(body)) as lines:
+                for line in lines:
+                    self._read(line, queries)
+        except (OSError, EOFError, zlib.error) as e:
+            raise Unread(f"invalid gzip: {e}") from e
+
+    def _read(self, line, queries):
+        try:
+            article = json.loads(line, strict=False)  # a raw tab in a title must not lose the article
+        except (ValueError, RecursionError):
+            article = None
+        if not isinstance(article, dict):
+            self.invalid += 1
+        elif article.get("lang") == NEWS_LANGUAGE:
+            self.french += 1
+            text = searchable(article.get("title"), article.get("desc"))
+            self.matches += [(brand, article) for brand, query in queries.items() if query.matches(text)]
+
+
+def read_media(path=FRENCH_MEDIA):
+    """The domains of french_media.txt: one per line, `#` starts a comment."""
+    lines = (line.split("#")[0].strip() for line in path.read_text(encoding="utf-8").splitlines())
+    return {line for line in lines if line}
 
 
 # The review the weekly checklist adds to a validated candidate. Only its form matters here: news_rejection
@@ -170,19 +175,14 @@ def uri(url):
         return url
 
 
-def candidate(brand, article):
-    """(candidate, None) of a GDELT article that validate.py would accept as is once reviewed, else
+def candidate(brand, article, minute, media):
+    """(candidate, None) of a GAL article that validate.py would accept as is once reviewed, else
     (None, reason). A non-ASCII character of the url is written as escapes (uri)."""
-    if not isinstance(article, dict):
-        return None, "not an object"
-    if article.get("language") != "French" or str(article.get("sourcecountry", "")).lower() != "france":
-        return None, "not a French source"
-    seen = seen_at(article.get("seendate"))
-    if seen is None:
-        return None, "seendate is not a GDELT date"
     title, url = article.get("title"), uri(article.get("url"))
     found = {"brand": brand, "title": " ".join(title.split()) if isinstance(title, str) else "", "url": url,
-             "domain": https_host(url), "seenAt": seen}
+             "domain": https_host(url), "seenAt": f"{minute:%Y-%m-%dT%H:%M:%SZ}"}
+    if found["domain"] is not None and found["domain"] not in media:
+        return None, "not a listed French media"
     try:
         found["title"].encode("utf-8")
     except UnicodeEncodeError:  # a lone surrogate: the candidates file could not be written
@@ -191,40 +191,72 @@ def candidate(brand, article):
     return (None, reason) if reason else (found, None)
 
 
-def collect(queries, client):
-    """(candidates, counts, errors, rate_limited) for {brand: newsQuery}; counts gives, per collected brand,
-    the articles received, kept and dropped by reason ("duplicate", "not a French source" or the rule of
-    validate.py the article breaks). Every brand is in counts or in errors, those not called after a
-    rate-limit stop included."""
-    candidates, counts, errors = [], [], []
-    brands = list(queries)
-    for i, brand in enumerate(brands):
-        query = queries[brand]
+def read_files(gal, first_day, queries):
+    """(minute, FileContent, None when the minute has no file, or Unread) of the DAYS days, in order.
+    After MAX_UNREAD_FILES failures the source is down: the files left are not asked."""
+    failures = []  # append is atomic, the threads share it
+
+    def read(minute):
+        if len(failures) >= MAX_UNREAD_FILES:
+            return minute, Unread(f"not asked after {MAX_UNREAD_FILES} unread files")
         try:
-            articles = client.articles(query)
-        except BrandFailed as e:
-            errors.append({"brand": brand, "error": str(e)})
-            client.log(f"{brand}: {e}")
+            body = gal.file(minute)
+            return minute, None if body is None else FileContent(body, queries)
+        except Unread as e:
+            failures.append(minute)
+            return minute, e
+
+    minutes = [first_day + datetime.timedelta(minutes=i) for i in range(DAYS * 24 * 60)]
+    with concurrent.futures.ThreadPoolExecutor(CONNECTIONS) as pool:
+        yield from pool.map(read, minutes)
+
+
+def collect(queries, media, gal, first_day):
+    """(candidates, counts, days, errors) for {brand: Query}. counts gives, per brand, the French-language
+    articles received, kept and dropped by reason ("duplicate", "not a listed French media" or the rule of
+    validate.py the article breaks); errors gives the days with missing data."""
+    candidates = []
+    received, dropped = collections.Counter(), collections.defaultdict(collections.Counter)
+    urls, titles = set(), set()
+    names = [f"{first_day + datetime.timedelta(days=i):%Y-%m-%d}" for i in range(DAYS)]
+    days = {name: {"files": 0, "frenchArticles": 0, "invalidLines": 0} for name in names}
+    unread = collections.defaultdict(list)
+    for minute, content in read_files(gal, first_day, queries):
+        name = f"{minute:%Y-%m-%d}"
+        if content is None:
             continue
-        except RateLimited as e:
-            errors.append({"brand": brand, "error": str(e)})
-            errors += [{"brand": later, "error": NOT_CALLED} for later in brands[i + 1:]]
-            return candidates, counts, errors, True
-        urls, titles, dropped = set(), set(), collections.Counter()
-        for article in articles:
-            found, reason = candidate(brand, article)
-            if found is not None and (found["url"] in urls or found["title"].casefold() in titles):
-                found, reason = None, "duplicate"
+        if isinstance(content, Unread):
+            unread[name].append(f"{minute:%H:%M} {content}")
+            continue
+        days[name]["files"] += 1
+        days[name]["frenchArticles"] += content.french
+        days[name]["invalidLines"] += content.invalid
+        for brand, article in content.matches:
+            received[brand] += 1
+            found, reason = candidate(brand, article, minute, media)
+            if found is not None:
+                url, title = (brand, found["url"]), (brand, found["title"].casefold())
+                if url in urls or title in titles:
+                    found, reason = None, "duplicate"
+                else:
+                    urls.add(url)
+                    titles.add(title)
+                    candidates.append(found)
             if found is None:
-                dropped[reason] += 1
-                continue
-            urls.add(found["url"])
-            titles.add(found["title"].casefold())
-            candidates.append(found)
-        counts.append({"brand": brand, "received": len(articles), "kept": len(urls),
-                       "dropped": dict(sorted(dropped.items()))})
-        client.log(f"{brand}: {len(articles)} article(s) received, {len(urls)} kept, dropped {dict(dropped)}")
-    return candidates, counts, errors, False
+                dropped[brand][reason] += 1
+
+    errors = []
+    for name, day in days.items():
+        if unread[name]:
+            errors.append({"day": name, "error": f"{len(unread[name])} unread file(s), first: {unread[name][0]}"})
+        if not day["files"]:
+            errors.append({"day": name, "error": "no file read"})
+        elif not day["frenchArticles"]:
+            errors.append({"day": name, "error": f"no French-language article in {day['files']} file(s)"})
+    kept = collections.Counter(found["brand"] for found in candidates)
+    counts = [{"brand": brand, "received": received[brand], "kept": kept[brand],
+               "dropped": dict(sorted(dropped[brand].items()))} for brand in queries]
+    return candidates, counts, [dict(day=name, **day) for name, day in days.items()], errors
 
 
 def news_queries(referential, brands=None, query=None):
@@ -243,6 +275,17 @@ def news_queries(referential, brands=None, query=None):
     return queries
 
 
+def parsed(queries):
+    """({brand: Query}, errors of the brands whose query has an unsupported syntax)."""
+    readable, errors = {}, []
+    for brand, query in queries.items():
+        try:
+            readable[brand] = Query(query)
+        except QuerySyntaxError as e:
+            errors.append({"brand": brand, "error": f"newsQuery {query!r}: {e}"})
+    return readable, errors
+
+
 def with_company_file(referential, queries, brands_dir):
     """(queries of the brands whose company has a file under brands_dir, errors for the others): validate.py
     refuses an article whose brand's company-id is not the company file, so none of theirs could be written."""
@@ -250,7 +293,7 @@ def with_company_file(referential, queries, brands_dir):
     company_of = {b.get("canonicalName"): b.get("company-id") for b in referential.get("brands", [])}
     writable = {brand: query for brand, query in queries.items() if company_of.get(brand) in company_ids}
     errors = [{"brand": brand, "error": f"no company file brands/{company_of.get(brand)}.json: "
-                                        f"its articles could not be written, GDELT not called"}
+                                        f"its articles could not be written"}
               for brand in queries if brand not in writable]
     return writable, errors
 
@@ -260,7 +303,7 @@ def inside(path, directory):
     return resolved == directory or directory in resolved.parents
 
 
-def main(argv=None, client=None):
+def main(argv=None, gal=None, now=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--output", type=pathlib.Path, help="JSON file to write (default: stdout), never under brands/")
     parser.add_argument("--brand", action="append", help="canonicalName to collect (repeatable; default: all with a newsQuery)")
@@ -283,17 +326,26 @@ def main(argv=None, client=None):
         return EXIT_USAGE
 
     writable, errors = with_company_file(referential, queries, brands_dir)
+    readable, syntax_errors = parsed(writable)
+    errors += syntax_errors
+    today = (now or datetime.datetime.now(datetime.timezone.utc)).replace(hour=0, minute=0, second=0, microsecond=0)
+    candidates, counts, days = [], [], []
+    if readable:
+        candidates, counts, days, data_errors = collect(readable, read_media(), gal or Gal(),
+                                                        today - datetime.timedelta(days=DAYS))
+        errors += data_errors
     for error in errors:
-        print(f"{error['brand']}: {error['error']}", file=sys.stderr)
-    candidates, counts, collect_errors, rate_limited = collect(writable, client or Client())
-    errors += collect_errors
+        print(f"{error.get('brand') or error['day']}: {error['error']}", file=sys.stderr)
+    for count in counts:
+        print(f"{count['brand']}: {count['received']} article(s) received, {count['kept']} kept, "
+              f"dropped {count['dropped']}", file=sys.stderr)
     candidates.sort(key=lambda c: c["seenAt"], reverse=True)
     candidates.sort(key=lambda c: c["brand"])
     result = {
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": "GDELT DOC 2.0 artlist",
-        "filter": FRENCH_SOURCES,
-        "timespan": TIMESPAN,
+        "source": "GDELT Article List (GAL)",
+        "filter": f"lang {NEWS_LANGUAGE}, domains of scripts/{FRENCH_MEDIA.name}",
+        "days": days,
         "brands": len(queries),
         "candidates": candidates,
         "counts": counts,
@@ -305,13 +357,7 @@ def main(argv=None, client=None):
     else:
         args.output.write_text(text, encoding="utf-8")
     print(f"{len(candidates)} candidate(s) for {len(queries)} brand(s), {len(errors)} error(s)", file=sys.stderr)
-    if rate_limited:
-        not_called = sum(error["error"] == NOT_CALLED for error in errors)
-        print(f"STOPPED: GDELT rate limit reached 3 times in a row; the candidates already collected are written, "
-              f"{not_called} brand(s) not called are listed in errors. "
-              f"Run again later, or through the 'GDELT candidates' GitHub Actions workflow.", file=sys.stderr)
-        return EXIT_RATE_LIMITED
-    return EXIT_BRAND_FAILED if errors else EXIT_OK
+    return EXIT_INCOMPLETE if errors else EXIT_OK
 
 
 if __name__ == "__main__":
