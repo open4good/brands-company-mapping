@@ -370,7 +370,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Samsung (Galaxy OR smartphone OR téléviseur OR électroménager OR \"Samsung Electronics\")"
+      "newsQuery": "Samsung (Galaxy OR smartphone OR smartphones OR téléviseur OR téléviseurs OR électroménager OR \"Samsung Electronics\")"
     },
     {
       "canonicalName": "TCL",
@@ -433,7 +433,7 @@
           ]
         }
       ],
-      "newsQuery": "TCL (téléviseur OR télévision OR smartphone OR QLED OR \"TCL Electronics\")"
+      "newsQuery": "TCL (téléviseur OR téléviseurs OR télévision OR smartphone OR smartphones OR QLED OR \"TCL Electronics\")"
     },
     {
       "canonicalName": "LG",
@@ -521,7 +521,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "(\"LG Electronics\" OR \"LG OLED\" OR \"téléviseur LG\" OR \"TV LG\" OR \"LG Gram\" OR \"électroménager LG\")"
+      "newsQuery": "(\"LG Electronics\" OR \"LG OLED\" OR \"téléviseur LG\" OR \"téléviseurs LG\" OR \"TV LG\" OR \"LG Gram\" OR \"électroménager LG\")"
     },
     {
       "canonicalName": "PHILIPS",
@@ -569,7 +569,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Philips (téléviseur OR télévision OR Ambilight OR rasoir OR \"brosse à dents\" OR \"TP Vision\" OR aspirateur OR Hue)"
+      "newsQuery": "Philips (téléviseur OR téléviseurs OR télévision OR Ambilight OR rasoir OR rasoirs OR \"brosse à dents\" OR \"brosses à dents\" OR \"TP Vision\" OR aspirateur OR aspirateurs OR Hue)"
     },
     {
       "canonicalName": "BOSH",
@@ -750,7 +750,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Bosch (électroménager OR \"lave-vaisselle\" OR \"lave-linge\" OR réfrigérateur OR aspirateur OR four)"
+      "newsQuery": "Bosch (électroménager OR \"lave-vaisselle\" OR \"lave-linge\" OR réfrigérateur OR réfrigérateurs OR aspirateur OR aspirateurs OR four OR fours)"
     },
     {
       "canonicalName": "BEKO",
@@ -882,7 +882,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Beko (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR Arcelik)"
+      "newsQuery": "Beko (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR réfrigérateurs OR Arcelik)"
     },
     {
       "canonicalName": "ACER",
@@ -960,7 +960,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Candy (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR aspirateur OR Haier) -\"Candy Crush\""
+      "newsQuery": "Candy (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR réfrigérateurs OR aspirateur OR aspirateurs OR Haier) -\"Candy Crush\""
     },
     {
       "canonicalName": "WHIRLPOOL",
@@ -1169,7 +1169,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Sony (Bravia OR téléviseur OR casque OR Xperia OR \"appareil photo\" OR enceinte OR Walkman)"
+      "newsQuery": "Sony (Bravia OR téléviseur OR téléviseurs OR casque OR casques OR Xperia OR \"appareil photo\" OR \"appareils photo\" OR enceinte OR enceintes OR Walkman)"
     },
     {
       "canonicalName": "ELECTROLUX",
@@ -1461,7 +1461,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Siemens (électroménager OR \"lave-vaisselle\" OR \"lave-linge\" OR réfrigérateur OR BSH)"
+      "newsQuery": "Siemens (électroménager OR \"lave-vaisselle\" OR \"lave-linge\" OR réfrigérateur OR réfrigérateurs OR BSH)"
     },
     {
       "canonicalName": "INDESIT",
@@ -1808,7 +1808,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Thomson (téléviseur OR télévision OR \"Google TV\" OR électroménager OR Talisman) -\"Thomson Reuters\""
+      "newsQuery": "Thomson (téléviseur OR téléviseurs OR \"Google TV\" OR électroménager OR Talisman) -\"Thomson Reuters\""
     },
     {
       "canonicalName": "PANASONIC",
@@ -1976,7 +1976,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Schneider (téléviseur OR télévision OR électroménager OR réfrigérateur OR \"lave-linge\" OR \"Schneider Consumer\") -\"Schneider Electric\""
+      "newsQuery": "Schneider (téléviseur OR téléviseurs OR télévision OR électroménager OR réfrigérateur OR réfrigérateurs OR \"lave-linge\" OR \"Schneider Consumer\") -\"Schneider Electric\""
     },
     {
       "canonicalName": "KRUPS",
@@ -2176,7 +2176,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Apple (iPhone OR iPad OR MacBook OR \"Apple Watch\" OR AirPods)"
+      "newsQuery": "Apple (iPhone OR iPhones OR iPad OR iPads OR MacBook OR MacBooks OR \"Apple Watch\" OR AirPods)"
     },
     {
       "canonicalName": "XGIMI",
@@ -2227,7 +2227,7 @@
         "boutique.brandt.fr",
         "brandt.com"
       ],
-      "newsQuery": "Brandt (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR cuisinière OR Cafom OR \"Saint-Jean-de-la-Ruelle\" OR Vendôme)"
+      "newsQuery": "Brandt (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR réfrigérateur OR réfrigérateurs OR cuisinière OR cuisinières OR Cafom OR \"Saint-Jean-de-la-Ruelle\" OR Vendôme)"
     },
     {
       "canonicalName": "COMBISTEEL",
@@ -2274,7 +2274,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Miele"
+      "newsQuery": "Miele (électroménager OR \"lave-linge\" OR \"lave-vaisselle\" OR \"sèche-linge\" OR réfrigérateur OR réfrigérateurs OR aspirateur OR aspirateurs OR four OR fours)"
     },
     {
       "canonicalName": "OPTOMA",
@@ -2634,7 +2634,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Liebherr (réfrigérateur OR congélateur OR frigo OR électroménager OR \"cave à vin\")"
+      "newsQuery": "Liebherr (réfrigérateur OR réfrigérateurs OR congélateur OR congélateurs OR frigo OR frigos OR électroménager OR \"cave à vin\" OR \"caves à vin\")"
     },
     {
       "canonicalName": "ATOSA",
@@ -2841,7 +2841,7 @@
           "retrievedAt": "2026-12-16"
         }
       ],
-      "newsQuery": "Proline (Darty OR téléviseur OR électroménager OR \"lave-linge\" OR réfrigérateur)"
+      "newsQuery": "Proline (Darty OR téléviseur OR téléviseurs OR électroménager OR \"lave-linge\" OR réfrigérateur OR réfrigérateurs)"
     },
     {
       "canonicalName": "DYMO",
@@ -4487,7 +4487,7 @@
       "synonyms": [],
       "sources": [],
       "official-domains": [],
-      "newsQuery": "Falcon (cuisinière OR \"piano de cuisson\" OR Rangemaster OR électroménager) -Dassault"
+      "newsQuery": "Falcon (cuisinière OR cuisinières OR \"piano de cuisson\" OR \"pianos de cuisson\" OR Rangemaster OR électroménager) -Dassault"
     }
   ],
   "suggestions": [
