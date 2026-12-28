@@ -37,7 +37,8 @@
                 "sourceId": { "type": "string" },
                 "rawName": { "type": "string" },
                 "count": { "type": "integer" }
-              }
+              },
+              "required": ["count"]
             }
           },
           "manufacturers": {

@@ -1891,7 +1891,8 @@
         {
           "source": "Xiaomi Corporation, 2025 Annual Report (2026-04-28), p. 60, on the President of the Group: \"in charge of [...] branding, product planning, manufacturing, and sales & marketing of Redmi\"; read 2026-12-28",
           "sourceId": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf",
-          "rawName": "Redmi"
+          "rawName": "Redmi",
+          "count": 1
         }
       ],
       "official-domains": []
@@ -1906,12 +1907,14 @@
         {
           "source": "POCO, \"About POCO\": \"POCO is a brand born out of Xiaomi Corporation.\"; read 2026-12-28",
           "sourceId": "https://www.po.co/global/about/",
-          "rawName": "POCO"
+          "rawName": "POCO",
+          "count": 1
         },
         {
           "source": "Xiaomi Corporation, 2025 Annual Report (2026-04-28), p. 173: POCO F8 Pro listed among the \"mass-produced smartphones\" of Xiaomi; read 2026-12-28",
           "sourceId": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0428/2026042800526.pdf",
-          "rawName": "POCO F8 Pro"
+          "rawName": "POCO F8 Pro",
+          "count": 1
         }
       ],
       "official-domains": []
