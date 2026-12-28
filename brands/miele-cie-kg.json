@@ -130,11 +130,32 @@
       ]
     }
   ],
-  "scores": {},
+  "scores": {
+    "ecovadis": {
+      "value": 84,
+      "rating": "Gold",
+      "scale": {
+        "min": 0,
+        "max": 100,
+        "higherIsBetter": true
+      },
+      "url": "https://media.miele.com/ex/com/media/sustainability/Miele_NHB2025-2026_Digital_EN_22102026.pdf",
+      "retrievedAt": "2026-12-28"
+    }
+  },
   "xmetas": [],
+  "commitments": [
+    {
+      "type": "sbti_validated",
+      "value": true,
+      "detail": "1.5°C",
+      "url": "https://sciencebasedtargets.org/target-dashboard",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
   "provenance": {
-    "maintainedBy": "brands-maintenance",
-    "batch": "002",
-    "updatedAt": "2026-12-03"
+    "maintainedBy": "maintenance-marques",
+    "batch": "007",
+    "updatedAt": "2026-12-28"
   }
 }

@@ -4,10 +4,57 @@
   "name": "Koninklijke Philips NV",
   "aliases": [],
   "parentCompanyId": null,
-  "identifiers": {},
-  "hq": null,
+  "identifiers": {
+    "wikidata": "Q170416",
+    "lei": "H1FJE8H61JGM1JSGM897"
+  },
+  "hq": {
+    "country": "NL",
+    "city": "Amsterdam",
+    "lat": null,
+    "lon": null,
+    "sources": [
+      {
+        "url": "https://www.results.philips.com/app/uploads/2026/04/PhilipsFullAnnualReport2025-English.pdf",
+        "label": "Philips, Annual Report 2025, p. 96",
+        "retrievedAt": "2026-12-28"
+      },
+      {
+        "url": "https://www.wikidata.org/wiki/Q170416",
+        "label": "Wikidata",
+        "retrievedAt": "2026-12-28"
+      }
+    ]
+  },
   "manufacturing": [],
   "scores": {},
   "xmetas": [],
-  "provenance": null
+  "commitments": [
+    {
+      "type": "sbti_validated",
+      "value": true,
+      "detail": "1.5°C, net zero",
+      "url": "https://sciencebasedtargets.org/target-dashboard",
+      "retrievedAt": "2026-12-28"
+    },
+    {
+      "type": "cdp_score",
+      "value": true,
+      "detail": "A (2026)",
+      "url": "https://www.cdp.net/en/data/scores",
+      "retrievedAt": "2026-12-28"
+    },
+    {
+      "type": "csrd_report",
+      "value": true,
+      "detail": "ESRS, 2025",
+      "url": "https://www.results.philips.com/app/uploads/2026/04/PhilipsFullAnnualReport2025-English.pdf",
+      "retrievedAt": "2026-12-28"
+    }
+  ],
+  "provenance": {
+    "maintainedBy": "maintenance-marques",
+    "batch": "007",
+    "updatedAt": "2026-12-28"
+  }
 }
