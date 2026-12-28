@@ -43,5 +43,21 @@
   ],
   "scores": {},
   "xmetas": [],
-  "provenance": null
+  "provenance": null,
+  "news": [
+    {
+      "brand": "SONY",
+      "title": "On a testé le Sony WH-CH730N, un casque Bluetooth ANC à 99 € très confortable, mais trop timide sur l’isolation et les appels",
+      "url": "https://www.lesnumeriques.com/casque-bluetooth/sony-wh-ch730n-p78831/test.html",
+      "domain": "lesnumeriques.com",
+      "language": "fr",
+      "seenAt": "2026-12-21T13:32:00Z",
+      "collectedFrom": "GDELT",
+      "review": {
+        "by": "goulven",
+        "at": "2026-12-28T13:36:08.210Z",
+        "ref": "GOU-5434/ca39415c-8b7c-4a7c-9d88-9d98214af1ed"
+      }
+    }
+  ]
 }

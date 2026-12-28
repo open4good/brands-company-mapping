@@ -184,5 +184,35 @@
     "maintainedBy": "maintenance-marques",
     "batch": "004",
     "updatedAt": "2026-12-06"
-  }
+  },
+  "news": [
+    {
+      "brand": "SAMSUNG",
+      "title": "Samsung veut convaincre ses clients Galaxy de changer plus vite de smartphone",
+      "url": "https://www.generation-nt.com/actualites/samsung-clients-galaxy-changer-smartphone-2086494",
+      "domain": "generation-nt.com",
+      "language": "fr",
+      "seenAt": "2026-12-22T09:46:00Z",
+      "collectedFrom": "GDELT",
+      "review": {
+        "by": "goulven",
+        "at": "2026-12-28T13:36:08.210Z",
+        "ref": "GOU-5434/ca39415c-8b7c-4a7c-9d88-9d98214af1ed"
+      }
+    },
+    {
+      "brand": "SAMSUNG",
+      "title": "Test Samsung Galaxy A18 4G : ce smartphone à moins de 300 euros est-il le cadeau idéal pour Noël ?",
+      "url": "https://www.phonandroid.com/test-samsung-galaxy-a18-4g.html",
+      "domain": "phonandroid.com",
+      "language": "fr",
+      "seenAt": "2026-12-22T15:31:00Z",
+      "collectedFrom": "GDELT",
+      "review": {
+        "by": "goulven",
+        "at": "2026-12-28T13:36:08.210Z",
+        "ref": "GOU-5434/ca39415c-8b7c-4a7c-9d88-9d98214af1ed"
+      }
+    }
+  ]
 }

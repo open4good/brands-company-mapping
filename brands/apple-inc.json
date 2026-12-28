@@ -69,5 +69,35 @@
     "maintainedBy": "maintenance-marques",
     "batch": "005",
     "updatedAt": "2026-12-14"
-  }
+  },
+  "news": [
+    {
+      "brand": "APPLE",
+      "title": "iPhone Duo : Apple publie un guide d'entretien très strict… et déconseille la plage",
+      "url": "https://www.generation-nt.com/actualites/iphone-duo-guide-entretien-strict-apple-plage-2086613",
+      "domain": "generation-nt.com",
+      "language": "fr",
+      "seenAt": "2026-12-24T18:46:00Z",
+      "collectedFrom": "GDELT",
+      "review": {
+        "by": "goulven",
+        "at": "2026-12-28T13:36:08.210Z",
+        "ref": "GOU-5434/ca39415c-8b7c-4a7c-9d88-9d98214af1ed"
+      }
+    },
+    {
+      "brand": "APPLE",
+      "title": "Apple corrige aussi iOS 17, iOS 18, iOS 26, watchOS 26, macOS Sonoma, macOS Sequoia et macOS Tahoe",
+      "url": "https://www.igen.fr/ios/2026/12/apple-corrige-aussi-ios-17-ios-18-ios-26-watchos-26-macos-sonoma-macos-sequoia-et-macos-tahoe-159945",
+      "domain": "igen.fr",
+      "language": "fr",
+      "seenAt": "2026-12-22T01:01:00Z",
+      "collectedFrom": "GDELT",
+      "review": {
+        "by": "goulven",
+        "at": "2026-12-28T13:36:08.210Z",
+        "ref": "GOU-5434/ca39415c-8b7c-4a7c-9d88-9d98214af1ed"
+      }
+    }
+  ]
 }
